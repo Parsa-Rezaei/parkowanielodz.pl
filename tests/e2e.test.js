@@ -117,7 +117,11 @@ const PAY_KEY = 'spp_pay_v1';
   await page.click('label.seg:has(input[name=engine][value=bev])');
   check('BEV is free', (await page.textContent('#stayTotal')).includes('0,00'));
   check('rate table rendered (4 rows)', (await page.$$('#rateTable tr')).length === 4);
-  check('partner slot: neutral box, no invented business', (await page.textContent('#partnerEmpty')).includes('Miejsce dla partnera – kontakt') && await page.$eval('#partnerBox', e => e.hidden));
+  check('ad box: "Twoja reklama tutaj" -> /kontakt.html, no phone, no affiliate links',
+    (await page.textContent('#ad-h')).includes('Twoja reklama tutaj')
+    && await page.$eval('[aria-labelledby="ad-h"] a', a => a.getAttribute('href') === '/kontakt.html')
+    && !(await page.content()).includes('579 139')
+    && (await page.$$('a[rel~="sponsored"]')).length === 0);
   check('SECURITY: no letter/PDF/payment functions reachable from console',
     await page.evaluate(() => ['buildLetter', 'buildPdf', 'downloadPdf', 'onPay', 'PAID', 'CONFIG', 'isUnlocked'].filter(k => typeof window[k] !== 'undefined').length === 0));
   check('no JS errors (calculator)', page.errors.length === 0, page.errors);

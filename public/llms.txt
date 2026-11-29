@@ -1,0 +1,20 @@
+# parkowanielodz.pl
+
+> Kalkulator Strefy Płatnego Parkowania (SPP) w Łodzi na 2026 r. oraz generator wniosku do Zarządu Dróg i Transportu (ZDiT) w sprawie opłaty dodatkowej 300 zł. Serwis w języku polskim, działa w przeglądarce.
+
+## Strony
+
+- [Kalkulator SPP Łódź 2026](https://parkowanielodz.pl/#kalkulator): koszt postoju w podstrefach A, B i C co do minuty, stawka Łodzianina i przyjezdnego, koszt miesięczny i roczny, porównanie z abonamentem mieszkańca 365 zł.
+- [Stawki SPP Łódź 2026](https://parkowanielodz.pl/#stawki): tabela stawek za 1., 2., 3. i kolejne godziny.
+- [Wniosek w sprawie opłaty dodatkowej 300 zł](https://parkowanielodz.pl/#wniosek): generator pisma PDF do ZDiT (ul. J. Tuwima 36, 90-002 Łódź).
+- [FAQ](https://parkowanielodz.pl/#faq): godziny, stawki, zwolnienia, opłata dodatkowa, abonament.
+- [Kontakt i reklama](https://parkowanielodz.pl/kontakt.html)
+
+## Najważniejsze fakty
+
+- SPP Łódź działa od poniedziałku do piątku w godzinach 7:00–19:00; weekendy i święta ustawowe są bezpłatne.
+- Podstrefa A: Łodzianin 6,00 / 7,20 / 8,60 zł, od 4. godziny 6,00 zł; przyjezdny 6,90 / 8,20 / 9,80 zł, od 4. godziny 6,90 zł.
+- Podstrefy B i C: Łodzianin 5,00 / 6,00 / 7,20 zł, od 4. godziny 5,00 zł; przyjezdny 6,00 / 7,20 / 8,60 zł, od 4. godziny 6,00 zł.
+- Pojazdy elektryczne (BEV) są zwolnione z opłat; hybrydy płacą.
+- Opłata dodatkowa wynosi 300 zł, termin zapłaty 14 dni.
+- Wniosek do ZDiT jest wnioskiem o wyjaśnienie, a nie odwołaniem. Serwis nie udziela porad prawnych i nie jest powiązany z Urzędem Miasta Łodzi ani ZDiT.

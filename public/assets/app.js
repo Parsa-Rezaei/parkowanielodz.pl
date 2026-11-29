@@ -553,16 +553,30 @@ function buildPdf(d) {
   };
 }
 
+// pdfmake (~2 MB) jest wczytywany dopiero przy pierwszej potrzebie – szybsze ładowanie strony.
+let pdfLib = null;
+function loadPdfLib() {
+  if (window.pdfMake && typeof pdfMake.createPdf === 'function') return Promise.resolve();
+  if (!pdfLib) {
+    const add = src => new Promise((ok, fail) => {
+      const s = document.createElement('script');
+      s.src = src; s.onload = ok; s.onerror = fail;
+      document.head.appendChild(s);
+    });
+    pdfLib = add('/vendor/pdfmake-0.2.23.min.js').then(() => add('/vendor/vfs_fonts-0.2.23.js'));
+    pdfLib.catch(() => { pdfLib = null; });
+  }
+  return pdfLib;
+}
+
 function downloadPdf() {
   if (!isUnlocked()) return; // PDF wyłącznie po potwierdzeniu płatności przez serwer (lub w trybie demo lokalnie)
-  if (!window.pdfMake || typeof pdfMake.createPdf !== 'function') {
-    toast('Biblioteka PDF jeszcze się nie załadowała. Spróbuj ponownie za chwilę.');
-    return;
-  }
-  const d = readAppeal();
-  const file = `wniosek-ZDiT-${(d.reportNo || 'raport').replace(/[^\w-]+/g, '_')}.pdf`;
-  pdfMake.createPdf(buildPdf(d)).download(file);
-  toast('Plik PDF został wygenerowany.');
+  loadPdfLib().then(() => {
+    const d = readAppeal();
+    const file = `wniosek-ZDiT-${(d.reportNo || 'raport').replace(/[^\w-]+/g, '_')}.pdf`;
+    pdfMake.createPdf(buildPdf(d)).download(file);
+    toast('Plik PDF został wygenerowany.');
+  }, () => toast('Nie udało się wczytać generatora PDF. Sprawdź połączenie i spróbuj ponownie.'));
 }
 
 /* ---------- pamięć formularza (tylko bieżąca karta: sessionStorage) ---------- */
@@ -756,6 +770,7 @@ function applyConfigText() {
 
 // Slot partnera: wyłącznie prawdziwy, skonfigurowany partner – inaczej neutralne pole kontaktowe.
 function applyPartner() {
+  if (!$('partnerBox') || !$('adLink')) return;
   const p = CONFIG.partner;
   if (p.name && p.url) {
     $('partnerName').textContent = p.name;
@@ -795,6 +810,7 @@ function init() {
     updateAppeal();
     saveState();
   });
+  $('appealForm').addEventListener('focusin', () => { loadPdfLib().catch(() => {}); }, { once: true });
   $('appealForm').addEventListener('change', e => {
     if (e.target.dataset.att != null) attOverrides[e.target.dataset.att] = e.target.checked;
     if (e.target.dataset.custom != null) customAtt[+e.target.dataset.custom].on = e.target.checked;
