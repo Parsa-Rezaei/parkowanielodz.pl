@@ -24,6 +24,14 @@ window.SPP_CONFIG = Object.freeze({
     text: '',   // krótki opis oferty partnera
     url: ''     // link partnerski (https://…)
   }),
+  // Baner partnerski (obrazek + link). Pusty url = baner ukryty.
+  banner: Object.freeze({
+    url: 'https://partner.rankomat.pl/tracking/click/831e334deed6193d6366599ba245e49f',
+    img: 'https://partner.rankomat.pl/tracking/media/831e334deed6193d6366599ba245e49f',
+    alt: 'Porownaj ceny OC/AC w Rankomat',
+    width: 750,
+    height: 200
+  }),
   // Kontakt w sprawie współpracy reklamowej (https:// lub mailto:).
   adContactUrl: 'mailto:parsa.rezaei.2014@gmail.com?subject=Reklama%20-%20Kalkulator%20SPP%20%C5%81%C3%B3d%C5%BA',
 

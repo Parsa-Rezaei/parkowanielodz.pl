@@ -70,8 +70,11 @@ async function newPage(browser, opts = {}) {
   page.on('pageerror', e => page.errors.push(String(e)));
   // Chrome ignoruje nagłówek COOP na testowym hoście http (na produkcji jest HTTPS) – to nie jest błąd aplikacji.
   page.on('console', m => { if (m.type() === 'error' && !m.text().includes('Cross-Origin-Opener-Policy header has been ignored')) page.errors.push(m.text()); });
-  page.on('request', r => { const u = r.url(); if (!/^(http:\/\/(127\.0\.0\.1|spp\.test)(:\d+)?\/|data:|blob:|https:\/\/buy\.stripe\.com\/)/.test(u)) page.external.push(u); });
+  page.on('request', r => { const u = r.url(); if (!/^(http:\/\/(127\.0\.0\.1|spp\.test)(:\d+)?\/|data:|blob:|https:\/\/buy\.stripe\.com\/|https:\/\/partner\.rankomat\.pl\/)/.test(u)) page.external.push(u); });
   await mockVerify(page);
+  // Obrazek banera partnerskiego – atrapa PNG 1×1 (testy działają offline).
+  await page.route('https://partner.rankomat.pl/**', route => route.fulfill({ status: 200, contentType: 'image/png',
+    body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64') }));
   return { context, page };
 }
 async function pdfText(download, name) {
@@ -121,7 +124,14 @@ const PAY_KEY = 'spp_pay_v1';
     (await page.textContent('#ad-h')).includes('Twoja reklama tutaj')
     && await page.$eval('[aria-labelledby="ad-h"] a', a => a.getAttribute('href') === '/kontakt.html')
     && !(await page.content()).includes('579 139')
-    && (await page.$$('a[rel~="sponsored"]')).length === 0);
+    && (await page.$$('[aria-labelledby="ad-h"] a[rel~="sponsored"]')).length === 0);
+  check('partner banner: link, image 750x200 lazy, labels', await page.$eval('#partnerBanner', box => {
+    const a = box.querySelector('a'), img = box.querySelector('img');
+    return !box.hidden && a.href.startsWith('https://partner.rankomat.pl/tracking/click/') && a.target === '_blank'
+      && a.rel === 'sponsored noopener' && img.src.startsWith('https://partner.rankomat.pl/tracking/media/')
+      && img.getAttribute('width') === '750' && img.getAttribute('height') === '200' && img.loading === 'lazy'
+      && img.alt === 'Porownaj ceny OC/AC w Rankomat' && box.textContent.includes('Reklama') && box.textContent.includes('Link partnerski (reklama)');
+  }));
   check('SECURITY: no letter/PDF/payment functions reachable from console',
     await page.evaluate(() => ['buildLetter', 'buildPdf', 'downloadPdf', 'onPay', 'PAID', 'CONFIG', 'isUnlocked'].filter(k => typeof window[k] !== 'undefined').length === 0));
   check('no JS errors (calculator)', page.errors.length === 0, page.errors);

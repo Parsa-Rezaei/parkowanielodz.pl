@@ -10,6 +10,7 @@ const str = (v, d) => (typeof v === 'string' && v.trim() ? v : d);
 function httpsUrl(v) { try { const x = new URL(String(v || '')); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; } }
 const SELLER = RAW.seller && typeof RAW.seller === 'object' ? RAW.seller : {};
 const PARTNER = RAW.partner && typeof RAW.partner === 'object' ? RAW.partner : {};
+const BANNER = RAW.banner && typeof RAW.banner === 'object' ? RAW.banner : {};
 const CONFIG = Object.freeze({
   siteName: str(RAW.siteName, 'Kalkulator SPP Łódź'),
   siteUrl: str(RAW.siteUrl, ''),
@@ -17,6 +18,7 @@ const CONFIG = Object.freeze({
   paymentUrl: httpsUrl(RAW.paymentUrl),
   verifyEndpoint: /^\/[A-Za-z0-9/_-]{1,100}$/.test(RAW.verifyEndpoint || '') ? RAW.verifyEndpoint : '',
   partner: Object.freeze({ name: str(PARTNER.name, ''), text: str(PARTNER.text, ''), url: httpsUrl(PARTNER.url) }),
+  banner: Object.freeze({ url: httpsUrl(BANNER.url), img: httpsUrl(BANNER.img), alt: str(BANNER.alt, '') }),
   adContactUrl: str(RAW.adContactUrl, ''),
   seller: Object.freeze({ name: str(SELLER.name, ''), address: str(SELLER.address, ''), email: str(SELLER.email, ''), nip: str(SELLER.nip, '') })
 });
@@ -785,6 +787,19 @@ function applyPartner() {
   }
 }
 
+// Baner partnerski: ukryty, gdy w konfiguracji brak adresu linku lub obrazka.
+function applyBanner() {
+  const box = $('partnerBanner');
+  if (!box) return;
+  const b = CONFIG.banner;
+  if (!b.url || !b.img) { box.hidden = true; return; }
+  const a = box.querySelector('a'), img = box.querySelector('img');
+  a.href = b.url;
+  img.src = b.img;
+  if (b.alt) img.alt = b.alt;
+  box.hidden = false;
+}
+
 /* ---------- init ---------- */
 function init() {
   // Ochrona przed osadzeniem strony w cudzej ramce (clickjacking)
@@ -797,6 +812,7 @@ function init() {
   $('a-letterDate').value = isoDate(today);
   applyConfigText();
   applyPartner();
+  applyBanner();
 
   renderRateTable();
   $('calcForm').addEventListener('input', updateCalc);
