@@ -22,7 +22,7 @@ for (const f of pages) {
   check(`${f}: title 50–60 chars`, title.length >= 50 && title.length <= 60, `${title.length}: ${title}`);
   check(`${f}: description 140–160 chars`, desc.length >= 140 && desc.length <= 160, String(desc.length));
   const canon = (/<link rel="canonical" href="([^"]+)"/.exec(h) || [])[1] || '';
-  check(`${f}: canonical absolute https non-www`, canon.startsWith('https://parkowanielodz.pl/') && canon === (f === 'index.html' ? SITE.url + '/' : `${SITE.url}/${f}`), canon);
+  check(`${f}: canonical absolute https non-www`, canon.startsWith('https://parkowanielodz.pl/') && canon === (f === 'index.html' ? SITE.url + '/' : `${SITE.url}/${f.replace(/\.html$/, '')}`), canon);
   check(`${f}: not noindex`, !/noindex/.test(h));
   check(`${f}: in sitemap`, sitemap.includes(`<loc>${canon}</loc>`));
   check(`${f}: og:image + og:locale pl_PL + twitter card`, h.includes('og:image" content="https://parkowanielodz.pl/og-image.png') && h.includes('og:locale" content="pl_PL') && h.includes('twitter:card'));

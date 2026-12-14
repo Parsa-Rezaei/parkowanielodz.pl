@@ -50,12 +50,12 @@ ${RATE_TABLE}
 <h2>Kto nie płaci?</h2>
 <ul>
 <li><strong>Samochody elektryczne</strong> – pojazdy elektryczne w rozumieniu art. 2 pkt 12 ustawy z dnia 11 stycznia 2018 r. o elektromobilności i paliwach alternatywnych są zwolnione z opłat na podstawie art. 13 ust. 3 ustawy z dnia 21 marca 1985 r. o drogach publicznych. Hybrydy, także plug-in, płacą.</li>
-<li><strong>Posiadacze abonamentu</strong> – w zakresie, który obejmuje abonament (zobacz <a href="/abonament-mieszkanca-lodz.html">abonament mieszkańca</a>).</li>
+<li><strong>Posiadacze abonamentu</strong> – w zakresie, który obejmuje abonament (zobacz <a href="/abonament-mieszkanca-lodz">abonament mieszkańca</a>).</li>
 <li>Inne zwolnienia (np. dla pojazdów służb) wynikają z art. 13 ust. 3 ustawy o drogach publicznych i uchwały Rady Miejskiej.</li>
 </ul>
 
 <h2>Jak i kiedy zapłacić?</h2>
-<p>Opłatę wnosi się w parkomacie albo w aplikacji mobilnej niezwłocznie, nie później niż w ciągu 5 minut od zaparkowania. Bilet musi być wykupiony na właściwy numer rejestracyjny i na właściwą podstrefę. Brak opłaty lub przekroczenie opłaconego czasu oznacza opłatę dodatkową 300 zł – opisujemy ją w poradniku <a href="/oplata-dodatkowa-300-zl.html">opłata dodatkowa 300 zł: jak się odwołać</a>.</p>
+<p>Opłatę wnosi się w parkomacie albo w aplikacji mobilnej niezwłocznie, nie później niż w ciągu 5 minut od zaparkowania. Bilet musi być wykupiony na właściwy numer rejestracyjny i na właściwą podstrefę. Brak opłaty lub przekroczenie opłaconego czasu oznacza opłatę dodatkową 300 zł – opisujemy ją w poradniku <a href="/oplata-dodatkowa-300-zl">opłata dodatkowa 300 zł: jak się odwołać</a>.</p>
 
 ${TOOL}
 ${src('<a href="https://lodz.pl/artykul/zmiany-w-strefie-platnego-parkowania-w-lodzi-taniej-dla-lodzian-nowy-obszar-godziny-i-ceny-65706/">Łódź.pl, 14.01.2025</a> (godziny, obszar, stawka Łodzianina w podstrefie A); <a href="https://uml.lodz.pl/komunikacja-i-transport/kierowca/parkowanie-platne/podstawy-prawne/">UMŁ – podstawy prawne</a> (' + LAW.uchwala + '); <a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19850140060">' + LAW.udp + '</a>; <a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20180000317">' + LAW.elektro + '</a>; <a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19510040028">' + LAW.swieta + '</a>.')}
@@ -175,7 +175,7 @@ ${src('<a href="https://lodz.pl/artykul/zmiany-w-strefie-platnego-parkowania-w-l
 <p class="answer">parkowanielodz.pl to niezależny kalkulator kosztów postoju w Strefie Płatnego Parkowania w Łodzi i generator wniosku do Zarządu Dróg i Transportu w sprawie opłaty dodatkowej 300 zł. Serwis prowadzi ${SITE.operator}.</p>
 
 <h2>Kto prowadzi serwis</h2>
-<p>Serwis prowadzi <strong>${SITE.operator}</strong>, Łódź. Kontakt: <a href="mailto:${SITE.email}">${SITE.email}</a>. Sprawy reklamy i współpracy: <a href="/kontakt.html">strona kontaktowa</a>.</p>
+<p>Serwis prowadzi <strong>${SITE.operator}</strong>, Łódź. Kontakt: <a href="mailto:${SITE.email}">${SITE.email}</a>. Sprawy reklamy i współpracy: <a href="/kontakt">strona kontaktowa</a>.</p>
 <p>Serwis nie jest powiązany z Urzędem Miasta Łodzi ani z Zarządem Dróg i Transportu w Łodzi i nie pośredniczy w opłatach za parkowanie.</p>
 
 <h2>Skąd bierzemy dane</h2>
@@ -188,7 +188,7 @@ ${src('<a href="https://lodz.pl/artykul/zmiany-w-strefie-platnego-parkowania-w-l
 <p><strong>To nie jest porada prawna.</strong> Wyniki kalkulatora są szacunkowe – aplikacje i parkomaty mogą stosować minimalny czas postoju i własne zaokrąglenia. Generator tworzy wzór pisma; nie gwarantujemy anulowania opłaty dodatkowej. Przed parkowaniem lub złożeniem wniosku sprawdź aktualne zasady w ZDiT.</p>
 
 <h2>Płatności i reklamy</h2>
-<p>Kalkulator, poradniki i podgląd wniosku są bezpłatne. Płatny jest wyłącznie plik PDF wniosku (${SITE.pdfPrice.replace('.', ',')} zł, BLIK przez Stripe). Na stronie głównej wyświetlamy oznaczony baner partnerski (link sponsorowany). Zasady przetwarzania danych opisuje <a href="/polityka-prywatnosci.html">polityka prywatności</a>.</p>
+<p>Kalkulator, poradniki i podgląd wniosku są bezpłatne. Płatny jest wyłącznie plik PDF wniosku (${SITE.pdfPrice.replace('.', ',')} zł, BLIK przez Stripe). Na stronie głównej wyświetlamy oznaczony baner partnerski (link sponsorowany). Zasady przetwarzania danych opisuje <a href="/polityka-prywatnosci">polityka prywatności</a>.</p>
 `
   },
   {

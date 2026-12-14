@@ -34,7 +34,8 @@ const MODE = { paymentUrl: '' };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain', '.xml': 'application/xml' };
 const server = http.createServer((req, res) => {
   const rel = decodeURIComponent(req.url.split('?')[0]).replace(/^\/$/, '/index.html');
-  const p = path.join(SITE, rel);
+  // jak Cloudflare Pages: /kontakt → kontakt.html
+  const p = !path.extname(rel) && fs.existsSync(path.join(SITE, rel + '.html')) ? path.join(SITE, rel + '.html') : path.join(SITE, rel);
   if (!p.startsWith(SITE + path.sep) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end('nf'); }
   let body = fs.readFileSync(p);
   if (rel === '/assets/config.js') body = Buffer.from(body.toString('utf8').replace(/paymentUrl: '[^']*',/, `paymentUrl: '${MODE.paymentUrl || ''}',`));
@@ -120,9 +121,9 @@ const PAY_KEY = 'spp_pay_v1';
   await page.click('label.seg:has(input[name=engine][value=bev])');
   check('BEV is free', (await page.textContent('#stayTotal')).includes('0,00'));
   check('rate table rendered (4 rows)', (await page.$$('#rateTable tr')).length === 4);
-  check('ad box: "Twoja reklama tutaj" -> /kontakt.html, no phone, no affiliate links',
+  check('ad box: "Twoja reklama tutaj" -> /kontakt, no phone, no affiliate links',
     (await page.textContent('#ad-h')).includes('Twoja reklama tutaj')
-    && await page.$eval('[aria-labelledby="ad-h"] a', a => a.getAttribute('href') === '/kontakt.html')
+    && await page.$eval('[aria-labelledby="ad-h"] a', a => a.getAttribute('href') === '/kontakt')
     && !(await page.content()).includes('579 139')
     && (await page.$$('[aria-labelledby="ad-h"] a[rel~="sponsored"]')).length === 0);
   check('partner banner: link, image 750x200 lazy, labels', await page.$eval('#partnerBanner', box => {

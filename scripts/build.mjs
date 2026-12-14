@@ -60,7 +60,7 @@ const HEADER = `<a href="#tresc" class="skip">Przejdź do treści</a>
     </a>
     <div class="ml-auto hidden gap-1 text-sm sm:flex">
       <a class="navlink" href="/#kalkulator">Kalkulator</a>
-      <a class="navlink" href="/strefa-platnego-parkowania-lodz.html">Cennik</a>
+      <a class="navlink" href="/strefa-platnego-parkowania-lodz">Cennik</a>
       <a class="navlink" href="/#wniosek">Opłata 300 zł</a>
       <a class="navlink" href="/#faq">FAQ</a>
     </div>
@@ -72,12 +72,12 @@ function footer(extra = '') {
   <div class="wrap space-y-4 py-10 text-xs text-slate-600">
     <nav class="-ml-2 flex flex-wrap gap-x-2 text-sm" aria-label="Stopka">
       <a class="navlink underline-offset-4 hover:underline" href="/#kalkulator">Kalkulator SPP</a>
-      <a class="navlink underline-offset-4 hover:underline" href="/strefa-platnego-parkowania-lodz.html">Cennik i godziny</a>
-      <a class="navlink underline-offset-4 hover:underline" href="/oplata-dodatkowa-300-zl.html">Opłata dodatkowa 300 zł</a>
-      <a class="navlink underline-offset-4 hover:underline" href="/abonament-mieszkanca-lodz.html">Abonament mieszkańca</a>
-      <a class="navlink underline-offset-4 hover:underline" href="/o-serwisie.html">O serwisie</a>
-      <a class="navlink underline-offset-4 hover:underline" href="/polityka-prywatnosci.html">Polityka prywatności</a>
-      <a class="navlink underline-offset-4 hover:underline" href="/kontakt.html">Kontakt / Reklama</a>
+      <a class="navlink underline-offset-4 hover:underline" href="/strefa-platnego-parkowania-lodz">Cennik i godziny</a>
+      <a class="navlink underline-offset-4 hover:underline" href="/oplata-dodatkowa-300-zl">Opłata dodatkowa 300 zł</a>
+      <a class="navlink underline-offset-4 hover:underline" href="/abonament-mieszkanca-lodz">Abonament mieszkańca</a>
+      <a class="navlink underline-offset-4 hover:underline" href="/o-serwisie">O serwisie</a>
+      <a class="navlink underline-offset-4 hover:underline" href="/polityka-prywatnosci">Polityka prywatności</a>
+      <a class="navlink underline-offset-4 hover:underline" href="/kontakt">Kontakt / Reklama</a>
       ${extra}
     </nav>
     <p class="text-sm">Inne serwisy dla Łodzi: ${SITE.sisters.map(s => `<a class="underline underline-offset-4 hover:text-slate-900" href="${s.url}">${esc(s.name)}</a>`).join(' · ')}</p>
@@ -91,7 +91,7 @@ function crumbsLd(items) {
 }
 
 function page(p) {
-  const url = `${SITE.url}/${p.slug}.html`;
+  const url = `${SITE.url}/${p.slug}`; // Cloudflare Pages: /x.html → 308 → /x
   checkMeta(p.slug, p.title, p.description);
   const words = p.body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   if (p.type === 'article' && (words < 600 || words > 1200)) problems.push(`${p.slug}: ${words} words (600–1200)`);
@@ -122,7 +122,7 @@ ${p.type === 'article' ? '' : ''}</body>
 }
 
 function simplePage(slug, { title, description, robots, body, crumb }) {
-  const url = robots.startsWith('noindex') ? null : `${SITE.url}/${slug}.html`;
+  const url = robots.startsWith('noindex') ? null : `${SITE.url}/${slug}`;
   if (url) checkMeta(slug, title, description);
   const ld = url ? [{ '@context': 'https://schema.org', '@type': 'WebPage', name: crumb, description, inLanguage: 'pl-PL', dateModified: SITE.updated, url, publisher: ORG }, crumbsLd([['Strona główna', SITE.url + '/'], [crumb, url]])] : [];
   fs.writeFileSync(path.join(PUB, slug + '.html'), `<!doctype html>
@@ -162,7 +162,7 @@ simplePage('kontakt', {
       <a class="btn btn-ghost btn-lg" href="sms:+48579139744">Wyślij SMS</a>
     </div>
   </section>
-  <p class="mt-8 max-w-xl text-sm text-slate-600">Kto prowadzi serwis i skąd bierzemy dane: <a class="font-medium text-brand-700 underline underline-offset-4" href="/o-serwisie.html">O serwisie</a>.</p>`
+  <p class="mt-8 max-w-xl text-sm text-slate-600">Kto prowadzi serwis i skąd bierzemy dane: <a class="font-medium text-brand-700 underline underline-offset-4" href="/o-serwisie">O serwisie</a>.</p>`
 });
 
 simplePage('404', {
@@ -176,7 +176,7 @@ simplePage('404', {
     <a class="btn btn-primary btn-lg" href="/#kalkulator">Policz opłatę za parkowanie</a>
     <a class="btn btn-ghost btn-lg" href="/#wniosek">Odwołaj się od 300 zł</a>
   </div>
-  <p class="mt-6 text-sm text-slate-600">Poradniki: <a class="underline" href="/strefa-platnego-parkowania-lodz.html">cennik i godziny SPP</a>, <a class="underline" href="/oplata-dodatkowa-300-zl.html">opłata dodatkowa 300 zł</a>, <a class="underline" href="/abonament-mieszkanca-lodz.html">abonament mieszkańca</a>.</p>`
+  <p class="mt-6 text-sm text-slate-600">Poradniki: <a class="underline" href="/strefa-platnego-parkowania-lodz">cennik i godziny SPP</a>, <a class="underline" href="/oplata-dodatkowa-300-zl">opłata dodatkowa 300 zł</a>, <a class="underline" href="/abonament-mieszkanca-lodz">abonament mieszkańca</a>.</p>`
 });
 
 /* ---------- strona główna (szablon src/index.html) ---------- */
@@ -211,7 +211,7 @@ if (/\{\{[A-Z_]+\}\}/.test(index)) problems.push('unreplaced placeholder in inde
 fs.writeFileSync(path.join(PUB, 'index.html'), index);
 
 /* ---------- sitemap.xml ---------- */
-const urls = [SITE.url + '/', ...built.map(b => b.url), SITE.url + '/kontakt.html'];
+const urls = [SITE.url + '/', ...built.map(b => b.url), SITE.url + '/kontakt'];
 fs.writeFileSync(path.join(PUB, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${SITE.updated}</lastmod>\n  </url>`).join('\n')}
@@ -231,10 +231,10 @@ Ostatnia aktualizacja: ${SITE.updated}. Stan prawny na: ${SITE.lawDate}. Język:
 - [Kalkulator SPP Łódź 2026](${SITE.url}/#kalkulator): koszt postoju w podstrefach A, B i C co do minuty, stawka Łodzianina i przyjezdnego, koszt miesięczny i roczny, porównanie z abonamentem mieszkańca 365 zł.
 - [Generator wniosku do ZDiT](${SITE.url}/#wniosek): pismo PDF w sprawie opłaty dodatkowej 300 zł (podgląd bezpłatny, PDF ${SITE.pdfPrice.replace('.', ',')} zł).
 - [FAQ](${SITE.url}/#faq): ${FAQ.length} pytań o godziny, stawki, zwolnienia, opłatę dodatkową i abonament.
-${PAGES.filter(p => p.type === 'article').map(p => `- [${p.h1}](${SITE.url}/${p.slug}.html): ${p.description}`).join('\n')}
-- [O serwisie](${SITE.url}/o-serwisie.html): kto prowadzi serwis, źródła danych, zastrzeżenie (to nie jest porada prawna).
-- [Polityka prywatności](${SITE.url}/polityka-prywatnosci.html)
-- [Kontakt i reklama](${SITE.url}/kontakt.html)
+${PAGES.filter(p => p.type === 'article').map(p => `- [${p.h1}](${SITE.url}/${p.slug}): ${p.description}`).join('\n')}
+- [O serwisie](${SITE.url}/o-serwisie): kto prowadzi serwis, źródła danych, zastrzeżenie (to nie jest porada prawna).
+- [Polityka prywatności](${SITE.url}/polityka-prywatnosci)
+- [Kontakt i reklama](${SITE.url}/kontakt)
 
 ## Najważniejsze fakty (stan prawny na ${SITE.lawDate})
 
