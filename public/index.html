@@ -2,99 +2,192 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://partner.rankomat.pl; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob: https://partner.rankomat.pl; connect-src 'self' https://cloudflareinsights.com; font-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalkulator Strefy Płatnego Parkowania (SPP) Łódź 2026 + Generator Odwołania od Opłaty Dodatkowej 300 zł (ZDiT)</title>
-<meta name="description" content="Kalkulator SPP Łódź 2026: koszt postoju w podstrefach A, B i C co do minuty, stawki Łodzianina i przyjezdnego, koszt miesięczny i roczny, opłacalność abonamentu mieszkańca 365 zł. Generator wniosku PDF do ZDiT w sprawie opłaty dodatkowej 300 zł.">
+<title>Kalkulator SPP Łódź 2026 – cennik, opłata 300 zł, wniosek</title>
+<meta name="description" content="Policz koszt parkowania w SPP Łódź 2026 co do minuty (podstrefy A, B, C, stawka Łodzianina) i przygotuj wniosek do ZDiT w sprawie opłaty dodatkowej 300 zł.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#1d4ed8">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pl_PL">
-<meta property="og:title" content="Kalkulator SPP Łódź 2026 + wniosek do ZDiT w sprawie opłaty dodatkowej 300 zł">
-<meta property="og:description" content="Policz dokładny koszt parkowania w Strefie Płatnego Parkowania w Łodzi i przygotuj wniosek PDF do ZDiT w sprawie opłaty dodatkowej 300 zł.">
+<meta name="theme-color" content="#1f48c4">
 <link rel="canonical" href="https://parkowanielodz.pl/">
 <meta property="og:url" content="https://parkowanielodz.pl/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
 <meta property="og:site_name" content="parkowanielodz.pl">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Kalkulator SPP Łódź 2026 + wniosek do ZDiT w sprawie opłaty dodatkowej 300 zł">
-<meta name="twitter:description" content="Policz dokładny koszt parkowania w Strefie Płatnego Parkowania w Łodzi i przygotuj wniosek PDF do ZDiT w sprawie opłaty dodatkowej 300 zł.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3EP%3C/text%3E%3C/svg%3E">
-
+<meta property="og:title" content="Kalkulator SPP Łódź 2026 – cennik, opłata 300 zł, wniosek">
+<meta property="og:description" content="Policz koszt parkowania w SPP Łódź 2026 co do minuty (podstrefy A, B, C, stawka Łodzianina) i przygotuj wniosek do ZDiT w sprawie opłaty dodatkowej 300 zł.">
+<meta property="og:image" content="https://parkowanielodz.pl/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kalkulator SPP Łódź 2026 i wniosek do ZDiT w sprawie opłaty dodatkowej 300 zł">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kalkulator SPP Łódź 2026 – cennik, opłata 300 zł, wniosek">
+<meta name="twitter:description" content="Policz koszt parkowania w SPP Łódź 2026 co do minuty (podstrefy A, B, C, stawka Łodzianina) i przygotuj wniosek do ZDiT w sprawie opłaty dodatkowej 300 zł.">
+<meta name="twitter:image" content="https://parkowanielodz.pl/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/app.css">
-
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Kalkulator Strefy Płatnego Parkowania (SPP) Łódź 2026 + Generator wniosku w sprawie opłaty dodatkowej 300 zł (ZDiT)",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Dowolny (przeglądarka internetowa)",
-  "inLanguage": "pl-PL",
-  "isAccessibleForFree": true,
-  "description": "Kalkulator kosztów parkowania w Strefie Płatnego Parkowania w Łodzi (podstrefy A, B, C) z naliczaniem co do minuty, prognozą miesięczną i roczną, porównaniem stawki Łodzianina i przyjezdnego oraz abonamentu mieszkańca 365 zł, a także generator wniosku PDF do Zarządu Dróg i Transportu w Łodzi w sprawie opłaty dodatkowej 300 zł. Działa w całości w przeglądarce.",
-  "spatialCoverage": { "@type": "Place", "name": "Łódź, Polska" },
-  "featureList": [
-    "Koszt pojedynczego postoju w podstrefach A, B i C z rozbiciem na godziny i minuty",
-    "Automatyczne pomijanie godzin poza 7:00–19:00, weekendów i świąt ustawowych",
-    "Zwolnienie pojazdów elektrycznych (BEV)",
-    "Prognoza kosztu miesięcznego i rocznego",
-    "Różnica między stawką Łodzianina a stawką przyjezdnego",
-    "Porównanie z abonamentem mieszkańca strefy 365 zł rocznie",
-    "Generator wniosku PDF do ZDiT Łódź w sprawie opłaty dodatkowej 300 zł z listą załączników i terminem 14 dni"
-  ],
-  "offers": [
-    { "@type": "Offer", "name": "Kalkulator kosztów parkowania SPP Łódź", "price": "0", "priceCurrency": "PLN" },
-    { "@type": "Offer", "name": "Wniosek PDF do ZDiT Łódź w sprawie opłaty dodatkowej", "price": "9.99", "priceCurrency": "PLN" }
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://parkowanielodz.pl/#website",
+   "name": "parkowanielodz.pl",
+   "url": "https://parkowanielodz.pl/",
+   "inLanguage": "pl-PL",
+   "publisher": {
+    "@id": "https://parkowanielodz.pl/#organization"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://parkowanielodz.pl/#organization",
+   "name": "parkowanielodz.pl",
+   "url": "https://parkowanielodz.pl/",
+   "email": "parsa.rezaei.2014@gmail.com",
+   "logo": "https://parkowanielodz.pl/icon-512.png"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://parkowanielodz.pl/#webpage",
+   "url": "https://parkowanielodz.pl/",
+   "name": "Kalkulator SPP Łódź 2026 – cennik, opłata 300 zł, wniosek",
+   "inLanguage": "pl-PL",
+   "isPartOf": {
+    "@id": "https://parkowanielodz.pl/#website"
+   },
+   "dateModified": "2026-12-14",
+   "about": "Strefa Płatnego Parkowania w Łodzi"
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://parkowanielodz.pl/#app",
+   "name": "Kalkulator SPP Łódź i generator wniosku do ZDiT",
+   "url": "https://parkowanielodz.pl/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Dowolny (przeglądarka internetowa)",
+   "inLanguage": "pl",
+   "isAccessibleForFree": true,
+   "publisher": {
+    "@id": "https://parkowanielodz.pl/#organization"
+   },
+   "description": "Kalkulator kosztów parkowania w Strefie Płatnego Parkowania w Łodzi (podstrefy A, B, C) i generator wniosku PDF do Zarządu Dróg i Transportu w sprawie opłaty dodatkowej 300 zł.",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Kalkulator SPP Łódź",
+     "price": "0",
+     "priceCurrency": "PLN"
+    },
+    {
+     "@type": "Offer",
+     "name": "Wniosek PDF do ZDiT w sprawie opłaty dodatkowej",
+     "price": "9.99",
+     "priceCurrency": "PLN"
+    }
+   ]
+  }
+ ]
 }
 </script>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "W jakich godzinach obowiązuje Strefa Płatnego Parkowania w Łodzi w 2026 roku?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Od poniedziałku do piątku w godzinach 7:00–19:00. W soboty, niedziele i święta ustawowo wolne od pracy postój jest bezpłatny." }
-    },
-    {
-      "@type": "Question",
-      "name": "Ile kosztuje parkowanie w podstrefach A, B i C w Łodzi?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Podstrefa A: Łodzianin 6,00 zł / 7,20 zł / 8,60 zł za 1., 2. i 3. godzinę oraz 6,00 zł za 4. i każdą kolejną; przyjezdny 6,90 zł / 8,20 zł / 9,80 zł oraz 6,90 zł. Podstrefy B i C: Łodzianin 5,00 zł / 6,00 zł / 7,20 zł oraz 5,00 zł; przyjezdny 6,00 zł / 7,20 zł / 8,60 zł oraz 6,00 zł." }
-    },
-    {
-      "@type": "Question",
-      "name": "Kto płaci w łódzkiej SPP stawkę Łodzianina?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Pojazdy z tablicami rejestracyjnymi EL oraz pojazdy zgłoszone do Zarządu Dróg i Transportu w Łodzi przez mieszkańców Łodzi korzystających z innych tablic, np. samochody w leasingu zarejestrowane poza Łodzią. Pozostali kierowcy płacą stawkę dla przyjezdnych." }
-    },
-    {
-      "@type": "Question",
-      "name": "Czy samochody elektryczne płacą za parkowanie w SPP w Łodzi?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Nie. Pojazdy elektryczne w rozumieniu art. 2 pkt 12 ustawy z dnia 11 stycznia 2018 r. o elektromobilności i paliwach alternatywnych są zwolnione z opłat za postój w strefie płatnego parkowania na podstawie art. 13 ust. 3 ustawy o drogach publicznych. Hybrydy, w tym hybrydy plug-in, płacą." }
-    },
-    {
-      "@type": "Question",
-      "name": "Ile wynosi opłata dodatkowa za brak biletu w SPP w Łodzi?",
-      "acceptedAnswer": { "@type": "Answer", "text": "300 zł. Opłata dodatkowa powstaje z mocy prawa, gdy postój nie zostanie opłacony albo opłacony czas zostanie przekroczony. Termin zapłaty wynosi 14 dni." }
-    },
-    {
-      "@type": "Question",
-      "name": "Jak odwołać się od opłaty dodatkowej 300 zł w Łodzi?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Po otrzymaniu raportu z kontroli można złożyć do Zarządu Dróg i Transportu w Łodzi (ul. J. Tuwima 36, 90-002 Łódź) wniosek o wyjaśnienie powstania opłaty dodatkowej, listownie, w kancelarii lub przez e-Doręczenia. Nie jest to tryb odwoławczy: według Urzędu Miasta Łodzi od odpowiedzi ZDiT nie przysługuje dalsza droga odwoławcza, a zarzuty można wnieść dopiero na etapie egzekucji administracyjnej." }
-    },
-    {
-      "@type": "Question",
-      "name": "Ile kosztuje abonament mieszkańca strefy w Łodzi?",
-      "acceptedAnswer": { "@type": "Answer", "text": "365 zł za rok, czyli 1 zł dziennie. Abonament jest przeznaczony dla mieszkańców obszaru Strefy Płatnego Parkowania; warunki określa uchwała Rady Miejskiej w Łodzi i regulamin ZDiT." }
-    },
-    {
-      "@type": "Question",
-      "name": "Ile mam czasu na opłacenie postoju po zaparkowaniu w Łodzi?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Opłatę wnosi się niezwłocznie, nie później niż w ciągu 5 minut od zaparkowania." }
-    }
-  ]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "W jakich godzinach obowiązuje Strefa Płatnego Parkowania w Łodzi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Od poniedziałku do piątku w godzinach 7:00–19:00. Poza tymi godzinami, w soboty, niedziele i święta ustawowo wolne od pracy postój jest bezpłatny (uchwała nr XIII/329/25 Rady Miejskiej w Łodzi)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy w niedzielę parkowanie w Łodzi jest płatne?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nie. W niedziele, soboty i święta ustawowo wolne od pracy (także w Wigilię, która od 2025 r. jest dniem wolnym) za postój w strefie się nie płaci."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ile kosztuje parkowanie w podstrefach A, B i C w 2026 roku?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Podstrefa A: Łodzianin 6,00 / 7,20 / 8,60 zł za 1., 2. i 3. godzinę i 6,00 zł za każdą kolejną; przyjezdny 6,90 / 8,20 / 9,80 zł i 6,90 zł. Podstrefy B i C: Łodzianin 5,00 / 6,00 / 7,20 zł i 5,00 zł; przyjezdny 6,00 / 7,20 / 8,60 zł i 6,00 zł."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ile kosztują 3 godziny parkowania w centrum Łodzi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "W podstrefie A 21,80 zł dla Łodzianina i 24,90 zł dla przyjezdnego. W podstrefach B i C 18,20 zł dla Łodzianina i 21,80 zł dla przyjezdnego."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kto płaci w łódzkiej strefie niższą stawkę Łodzianina?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mieszkańcy Łodzi i osoby płacące podatek w Łodzi. Samochód na tablicach spoza Łodzi (np. w leasingu) trzeba zgłosić do Zarządu Dróg i Transportu, inaczej system nalicza stawkę dla przyjezdnych."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy samochody elektryczne płacą za parkowanie w SPP w Łodzi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nie. Pojazdy elektryczne w rozumieniu art. 2 pkt 12 ustawy z dnia 11 stycznia 2018 r. o elektromobilności i paliwach alternatywnych są zwolnione z opłat na podstawie art. 13 ust. 3 ustawy z dnia 21 marca 1985 r. o drogach publicznych. Hybrydy, także plug-in, płacą."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ile mam czasu na opłacenie postoju po zaparkowaniu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Opłatę wnosi się niezwłocznie, nie później niż w ciągu 5 minut od zaparkowania. Później kontroler może naliczyć opłatę dodatkową."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ile wynosi opłata dodatkowa za brak biletu w Łodzi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "300 zł, płatne w terminie wskazanym w raporcie z kontroli (14 dni). Opłata powstaje z mocy prawa, gdy postój nie jest opłacony albo opłacony czas się skończył (art. 13f ustawy z dnia 21 marca 1985 r. o drogach publicznych)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak odwołać się od opłaty dodatkowej 300 zł w Łodzi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Złóż do ZDiT wniosek o wyjaśnienie powstania opłaty dodatkowej (ul. J. Tuwima 36, 90-002 Łódź, kancelaria lub e-Doręczenia) i dołącz dowody, np. potwierdzenie płatności. To nie jest odwołanie w trybie administracyjnym: od odpowiedzi ZDiT nie ma dalszej drogi, a zarzuty można wnieść dopiero na etapie egzekucji."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Co się stanie, jeśli nie zapłacę opłaty dodatkowej?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Miasto wyśle upomnienie, a potem może wszcząć egzekucję administracyjną na podstawie tytułu wykonawczego. Do kwoty dochodzą wtedy koszty upomnienia i egzekucji."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ile kosztuje abonament mieszkańca strefy w Łodzi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "365 zł za rok, czyli 1 zł dziennie, na jeden wskazany pojazd. Abonament jest tylko dla mieszkańców obszaru Strefy Płatnego Parkowania; szczegółowe warunki określa uchwała Rady Miejskiej w Łodzi i ZDiT."
+   }
+  }
+ ]
 }
 </script>
 </head>
@@ -126,7 +219,8 @@
       Kalkulator Strefy Płatnego Parkowania (SPP) Łódź 2026
       <span class="mt-2 block text-lg font-semibold text-slate-600 sm:text-2xl">+ Generator odwołania od opłaty dodatkowej 300 zł (ZDiT)</span>
     </h1>
-    <p class="mt-4 max-w-xl text-base text-slate-600 sm:text-lg">Sprawdź, ile zapłacisz za postój, albo przygotuj pismo do ZDiT w sprawie opłaty 300 zł.</p>
+    <p class="mt-4 max-w-2xl text-base text-slate-700 sm:text-lg">W Łodzi za postój w Strefie Płatnego Parkowania płacisz od poniedziałku do piątku w godz. 7:00–19:00; w weekendy i święta parkowanie jest bezpłatne. Pierwsza godzina kosztuje od 5,00 zł (podstrefy B i C, Łodzianin) do 6,90 zł (podstrefa A, przyjezdny), a za brak biletu ZDiT nalicza opłatę dodatkową 300 zł. Poniżej policzysz dokładny koszt i przygotujesz wniosek do ZDiT.</p>
+    <p class="mt-3 text-sm text-slate-600">Stan prawny na: 14.12.2026 · Ostatnia aktualizacja: <time datetime="2026-12-14">14 grudnia 2026 r.</time> · <a class="underline underline-offset-4" href="#zrodla">Źródła</a></p>
     <div class="mt-6 grid gap-3 sm:flex">
       <a href="#kalkulator" class="btn btn-primary btn-lg">Policz opłatę za parkowanie</a>
       <a href="#wniosek" class="btn btn-ghost btn-lg">Odwołaj się od 300 zł</a>
@@ -236,10 +330,10 @@
           <div id="lossCard" class="card">
             <h3 class="h3">Ile tracisz na braku statusu Łodzianina (tablice spoza Łodzi, np. leasing WE/DW/PO)</h3>
             <p id="lossLead" class="mt-1 text-sm text-slate-600"></p>
-            <div class="mt-4 grid grid-cols-3 gap-3">
-              <div><p class="text-sm text-slate-600">Dziennie</p><p id="lossDay" class="tnum text-lg font-semibold text-brand-800">0,00 zł</p></div>
-              <div><p class="text-sm text-slate-600">Miesięcznie</p><p id="lossMonth" class="tnum text-lg font-semibold text-brand-800">0,00 zł</p></div>
-              <div><p class="text-sm text-slate-600">Rocznie</p><p id="lossYear" class="tnum text-lg font-semibold text-brand-800">0,00 zł</p></div>
+            <div class="mt-4 grid gap-2 sm:grid-cols-3 sm:gap-3">
+              <div class="flex items-baseline justify-between gap-3 sm:block"><p class="text-sm text-slate-600">Dziennie</p><p id="lossDay" class="tnum text-lg font-semibold text-brand-800">0,00 zł</p></div>
+              <div class="flex items-baseline justify-between gap-3 sm:block"><p class="text-sm text-slate-600">Miesięcznie</p><p id="lossMonth" class="tnum text-lg font-semibold text-brand-800">0,00 zł</p></div>
+              <div class="flex items-baseline justify-between gap-3 sm:block"><p class="text-sm text-slate-600">Rocznie</p><p id="lossYear" class="tnum text-lg font-semibold text-brand-800">0,00 zł</p></div>
             </div>
             <p class="hint">Mieszkaniec Łodzi z tablicami innymi niż EL (np. auto w leasingu) może zgłosić pojazd do ZDiT, aby płacić stawkę Łodzianina. Warunki określa ZDiT.</p>
           </div>
@@ -247,10 +341,10 @@
           <div class="card">
             <h3 class="h3">Abonament mieszkańca strefy: 365 zł / rok</h3>
             <p id="aboLead" class="mt-1 text-sm text-slate-600"></p>
-            <div class="mt-4 grid grid-cols-3 gap-3">
-              <div><p class="text-sm text-slate-600">Bilety w roku</p><p id="aboTickets" class="tnum text-lg font-semibold">0,00 zł</p></div>
-              <div><p class="text-sm text-slate-600">Abonament</p><p class="tnum text-lg font-semibold">365,00 zł</p></div>
-              <div><p class="text-sm text-slate-600">Oszczędność</p><p id="aboDiff" class="tnum text-lg font-semibold">0,00 zł</p></div>
+            <div class="mt-4 grid gap-2 sm:grid-cols-3 sm:gap-3">
+              <div class="flex items-baseline justify-between gap-3 sm:block"><p class="text-sm text-slate-600">Bilety w roku</p><p id="aboTickets" class="tnum text-lg font-semibold">0,00 zł</p></div>
+              <div class="flex items-baseline justify-between gap-3 sm:block"><p class="text-sm text-slate-600">Abonament</p><p class="tnum text-lg font-semibold">365,00 zł</p></div>
+              <div class="flex items-baseline justify-between gap-3 sm:block"><p class="text-sm text-slate-600">Oszczędność</p><p id="aboDiff" class="tnum text-lg font-semibold">0,00 zł</p></div>
             </div>
             <p id="aboBreak" class="mt-3 text-sm font-medium"></p>
             <p class="hint">Abonament jest tylko dla mieszkańców obszaru SPP, na zasadach z uchwały Rady Miejskiej w Łodzi i regulaminu ZDiT. Sprawdź, czy obejmuje miejsce, w którym parkujesz.</p>
@@ -275,7 +369,12 @@
               <th scope="col" class="px-4 py-3 text-right font-medium">Suma 3 h</th><th scope="col" class="px-4 py-3 text-right font-medium">4. i kolejna</th><th scope="col" class="px-4 py-3 text-right font-medium">12 h (7–19)</th>
             </tr>
           </thead>
-          <tbody id="rateTable" class="tnum divide-y divide-slate-100"></tbody>
+          <tbody id="rateTable" class="tnum divide-y divide-slate-100">
+<tr><td class="px-4 py-3 font-semibold">A</td><td class="px-4 py-3">Łodzianin (EL / ZDiT)</td><td class="px-4 py-3 text-right">6,00 zł</td><td class="px-4 py-3 text-right">7,20 zł</td><td class="px-4 py-3 text-right">8,60 zł</td><td class="px-4 py-3 text-right font-semibold">21,80 zł</td><td class="px-4 py-3 text-right">6,00 zł</td><td class="px-4 py-3 text-right">75,80 zł</td></tr>
+<tr><td class="px-4 py-3 font-semibold">A</td><td class="px-4 py-3">Przyjezdny</td><td class="px-4 py-3 text-right">6,90 zł</td><td class="px-4 py-3 text-right">8,20 zł</td><td class="px-4 py-3 text-right">9,80 zł</td><td class="px-4 py-3 text-right font-semibold">24,90 zł</td><td class="px-4 py-3 text-right">6,90 zł</td><td class="px-4 py-3 text-right">87,00 zł</td></tr>
+<tr><td class="px-4 py-3 font-semibold">B i C</td><td class="px-4 py-3">Łodzianin (EL / ZDiT)</td><td class="px-4 py-3 text-right">5,00 zł</td><td class="px-4 py-3 text-right">6,00 zł</td><td class="px-4 py-3 text-right">7,20 zł</td><td class="px-4 py-3 text-right font-semibold">18,20 zł</td><td class="px-4 py-3 text-right">5,00 zł</td><td class="px-4 py-3 text-right">63,20 zł</td></tr>
+<tr><td class="px-4 py-3 font-semibold">B i C</td><td class="px-4 py-3">Przyjezdny</td><td class="px-4 py-3 text-right">6,00 zł</td><td class="px-4 py-3 text-right">7,20 zł</td><td class="px-4 py-3 text-right">8,60 zł</td><td class="px-4 py-3 text-right font-semibold">21,80 zł</td><td class="px-4 py-3 text-right">6,00 zł</td><td class="px-4 py-3 text-right">75,80 zł</td></tr>
+          </tbody>
         </table>
       </div>
       <dl class="mt-6 grid gap-6 text-sm sm:grid-cols-3">
@@ -284,6 +383,27 @@
         <div><dt class="font-semibold">Podstrefa C</dt><dd class="mt-1 text-slate-600">Bałucki Rynek.</dd></div>
       </dl>
       <p class="hint">Dokładne granice podstref wyznacza mapa ZDiT i znak D-44 na miejscu.</p>
+    </div>
+  </section>
+
+  <!-- JAK LICZYMY -->
+  <section id="jak-liczymy" class="section" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h" class="h2">Jak liczymy opłatę za parkowanie w Łodzi</h2>
+      <ol class="mt-6 max-w-3xl list-decimal space-y-3 pl-5 text-slate-700">
+        <li><strong>Sprawdzamy dzień.</strong> Soboty, niedziele i święta ustawowo wolne od pracy (także Wigilia od 2025 r.) są bezpłatne.</li>
+        <li><strong>Przycinamy czas do 7:00–19:00.</strong> Postój przed 7:00 i po 19:00 nie jest liczony.</li>
+        <li><strong>Dobieramy stawki</strong> według podstrefy (A albo B i C) i statusu (Łodzianin albo przyjezdny); auta elektryczne płacą 0 zł.</li>
+        <li><strong>Liczymy godzinę po godzinie:</strong> 1. godzina r₁, 2. godzina r₂, 3. godzina r₃, każda kolejna r₄ = r₁. Niepełną godzinę liczymy proporcjonalnie do minut.</li>
+        <li><strong>Mnożymy</strong> koszt dnia przez liczbę dni w miesiącu i przez 12 miesięcy oraz porównujemy z abonamentem mieszkańca (365 zł).</li>
+      </ol>
+      <p class="mt-5 max-w-3xl rounded-xl bg-slate-50 p-4 font-mono text-sm text-slate-800">Koszt dnia (h ≥ 3 godz.) = r₁ + r₂ + r₃ + (h − 3) · r₄</p>
+
+      <h3 class="h3 mt-10">Przykład 1: podstrefa A, przyjezdny, 8:00–16:30</h3>
+      <p class="mt-2 max-w-3xl text-slate-700">Płatny czas to 8 h 30 min. Trzy pierwsze godziny: 6,90 + 8,20 + 9,80 = 24,90 zł. Godziny 4–8: 5 × 6,90 = 34,50 zł. Ostatnie 30 minut: 6,90 × 30/60 = 3,45 zł. <strong>Razem 62,85 zł</strong> za dzień; przy 20 dniach w miesiącu to 1257,00 zł miesięcznie i 15 084,00 zł rocznie.</p>
+      <h3 class="h3 mt-6">Przykład 2: podstrefa B, Łodzianin, 6:30–10:15</h3>
+      <p class="mt-2 max-w-3xl text-slate-700">Czas przed 7:00 jest bezpłatny, więc płatny czas to 7:00–10:15, czyli 3 h 15 min. Trzy pierwsze godziny: 5,00 + 6,00 + 7,20 = 18,20 zł. Kolejne 15 minut: 5,00 × 15/60 = 1,25 zł. <strong>Razem 19,45 zł.</strong> Abonament mieszkańca za 365 zł zwraca się przy takim postoju po 19 dniach parkowania w roku.</p>
+      <p class="mt-6 max-w-3xl text-sm text-slate-600">Więcej w poradnikach: <a class="text-brand-700 underline underline-offset-4" href="/strefa-platnego-parkowania-lodz.html">cennik i godziny SPP Łódź 2026</a>, <a class="text-brand-700 underline underline-offset-4" href="/abonament-mieszkanca-lodz.html">abonament mieszkańca</a>, <a class="text-brand-700 underline underline-offset-4" href="/oplata-dodatkowa-300-zl.html">opłata dodatkowa 300 zł – jak się odwołać</a>.</p>
     </div>
   </section>
 
@@ -514,16 +634,37 @@
   <section id="faq" class="section" aria-labelledby="faq-h">
     <div class="wrap">
       <h2 id="faq-h" class="h2">FAQ: Strefa Płatnego Parkowania Łódź 2026</h2>
+      <p class="lead">Krótko i konkretnie. Szczegóły w poradnikach: <a class="text-brand-700 underline underline-offset-4" href="/strefa-platnego-parkowania-lodz.html">cennik i godziny</a>, <a class="text-brand-700 underline underline-offset-4" href="/oplata-dodatkowa-300-zl.html">opłata dodatkowa</a>, <a class="text-brand-700 underline underline-offset-4" href="/abonament-mieszkanca-lodz.html">abonament</a>.</p>
       <div class="mt-6 divide-y divide-slate-200 border-y border-slate-200" id="faqList">
-        <details><summary class="faq-q">W jakich godzinach obowiązuje SPP w Łodzi?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">Od poniedziałku do piątku w godzinach 7:00–19:00. W soboty, niedziele i święta ustawowo wolne od pracy postój jest bezpłatny.</p></details>
-        <details><summary class="faq-q">Ile kosztuje parkowanie w podstrefach A, B i C?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">Podstrefa A: Łodzianin 6,00 / 7,20 / 8,60 zł za 1., 2. i 3. godzinę i 6,00 zł za każdą kolejną; przyjezdny 6,90 / 8,20 / 9,80 zł i 6,90 zł. Podstrefy B i C: Łodzianin 5,00 / 6,00 / 7,20 zł i 5,00 zł; przyjezdny 6,00 / 7,20 / 8,60 zł i 6,00 zł.</p></details>
-        <details><summary class="faq-q">Kto płaci stawkę Łodzianina?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">Pojazdy z tablicami EL oraz pojazdy zgłoszone do ZDiT przez mieszkańców Łodzi jeżdżących na innych tablicach, np. samochody w leasingu zarejestrowane poza Łodzią. Pozostali kierowcy płacą stawkę dla przyjezdnych.</p></details>
-        <details><summary class="faq-q">Czy samochody elektryczne płacą?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">Nie. Pojazdy elektryczne w rozumieniu art. 2 pkt 12 ustawy z dnia 11 stycznia 2018 r. o elektromobilności i paliwach alternatywnych są zwolnione z opłat za postój w SPP na podstawie art. 13 ust. 3 ustawy o drogach publicznych. Hybrydy, w tym plug-in, płacą.</p></details>
-        <details><summary class="faq-q">Ile wynosi opłata dodatkowa za brak biletu?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">300 zł, płatne w terminie 14 dni. Opłata dodatkowa powstaje z mocy prawa, gdy postój nie zostanie opłacony albo opłacony czas zostanie przekroczony.</p></details>
-        <details><summary class="faq-q">Jak odwołać się od opłaty dodatkowej 300 zł?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">Po otrzymaniu raportu z kontroli możesz złożyć do ZDiT (ul. J. Tuwima 36, 90-002 Łódź) wniosek o wyjaśnienie powstania opłaty dodatkowej: listownie, w kancelarii lub przez e-Doręczenia. Nie jest to tryb odwoławczy. Według Urzędu Miasta Łodzi od odpowiedzi ZDiT nie przysługuje dalsza droga odwoławcza, a zarzuty można wnieść dopiero na etapie egzekucji administracyjnej.</p></details>
-        <details><summary class="faq-q">Ile kosztuje abonament mieszkańca strefy?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">365 zł za rok, czyli 1 zł dziennie. Abonament jest przeznaczony dla mieszkańców obszaru SPP; warunki określa uchwała Rady Miejskiej w Łodzi i regulamin ZDiT.</p></details>
-        <details><summary class="faq-q">Ile mam czasu na opłacenie postoju po zaparkowaniu?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">Opłatę wnosi się niezwłocznie, nie później niż w ciągu 5 minut od zaparkowania.</p></details>
+        <details><summary class="faq-q">W jakich godzinach obowiązuje Strefa Płatnego Parkowania w Łodzi?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">Od poniedziałku do piątku w godzinach 7:00–19:00. Poza tymi godzinami, w soboty, niedziele i święta ustawowo wolne od pracy postój jest bezpłatny (uchwała nr XIII/329/25 Rady Miejskiej w Łodzi).</p></details>
+        <details><summary class="faq-q">Czy w niedzielę parkowanie w Łodzi jest płatne?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">Nie. W niedziele, soboty i święta ustawowo wolne od pracy (także w Wigilię, która od 2025 r. jest dniem wolnym) za postój w strefie się nie płaci.</p></details>
+        <details><summary class="faq-q">Ile kosztuje parkowanie w podstrefach A, B i C w 2026 roku?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">Podstrefa A: Łodzianin 6,00 / 7,20 / 8,60 zł za 1., 2. i 3. godzinę i 6,00 zł za każdą kolejną; przyjezdny 6,90 / 8,20 / 9,80 zł i 6,90 zł. Podstrefy B i C: Łodzianin 5,00 / 6,00 / 7,20 zł i 5,00 zł; przyjezdny 6,00 / 7,20 / 8,60 zł i 6,00 zł.</p></details>
+        <details><summary class="faq-q">Ile kosztują 3 godziny parkowania w centrum Łodzi?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">W podstrefie A 21,80 zł dla Łodzianina i 24,90 zł dla przyjezdnego. W podstrefach B i C 18,20 zł dla Łodzianina i 21,80 zł dla przyjezdnego.</p></details>
+        <details><summary class="faq-q">Kto płaci w łódzkiej strefie niższą stawkę Łodzianina?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">Mieszkańcy Łodzi i osoby płacące podatek w Łodzi. Samochód na tablicach spoza Łodzi (np. w leasingu) trzeba zgłosić do Zarządu Dróg i Transportu, inaczej system nalicza stawkę dla przyjezdnych.</p></details>
+        <details><summary class="faq-q">Czy samochody elektryczne płacą za parkowanie w SPP w Łodzi?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">Nie. Pojazdy elektryczne w rozumieniu art. 2 pkt 12 ustawy z dnia 11 stycznia 2018 r. o elektromobilności i paliwach alternatywnych są zwolnione z opłat na podstawie art. 13 ust. 3 ustawy z dnia 21 marca 1985 r. o drogach publicznych. Hybrydy, także plug-in, płacą.</p></details>
+        <details><summary class="faq-q">Ile mam czasu na opłacenie postoju po zaparkowaniu?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">Opłatę wnosi się niezwłocznie, nie później niż w ciągu 5 minut od zaparkowania. Później kontroler może naliczyć opłatę dodatkową.</p></details>
+        <details><summary class="faq-q">Ile wynosi opłata dodatkowa za brak biletu w Łodzi?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">300 zł, płatne w terminie wskazanym w raporcie z kontroli (14 dni). Opłata powstaje z mocy prawa, gdy postój nie jest opłacony albo opłacony czas się skończył (art. 13f ustawy z dnia 21 marca 1985 r. o drogach publicznych).</p></details>
+        <details><summary class="faq-q">Jak odwołać się od opłaty dodatkowej 300 zł w Łodzi?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">Złóż do ZDiT wniosek o wyjaśnienie powstania opłaty dodatkowej (ul. J. Tuwima 36, 90-002 Łódź, kancelaria lub e-Doręczenia) i dołącz dowody, np. potwierdzenie płatności. To nie jest odwołanie w trybie administracyjnym: od odpowiedzi ZDiT nie ma dalszej drogi, a zarzuty można wnieść dopiero na etapie egzekucji.</p></details>
+        <details><summary class="faq-q">Co się stanie, jeśli nie zapłacę opłaty dodatkowej?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">Miasto wyśle upomnienie, a potem może wszcząć egzekucję administracyjną na podstawie tytułu wykonawczego. Do kwoty dochodzą wtedy koszty upomnienia i egzekucji.</p></details>
+        <details><summary class="faq-q">Ile kosztuje abonament mieszkańca strefy w Łodzi?<span class="chev" aria-hidden="true">▾</span></summary><p class="faq-a">365 zł za rok, czyli 1 zł dziennie, na jeden wskazany pojazd. Abonament jest tylko dla mieszkańców obszaru Strefy Płatnego Parkowania; szczegółowe warunki określa uchwała Rady Miejskiej w Łodzi i ZDiT.</p></details>
       </div>
+    </div>
+  </section>
+
+  <!-- ŹRÓDŁA -->
+  <section id="zrodla" class="section" aria-labelledby="src-h">
+    <div class="wrap">
+      <h2 id="src-h" class="h2">Źródła i stan prawny</h2>
+      <p class="lead">Stan prawny na: 14.12.2026. Stawki i zasady według: uchwała nr XIII/329/25 Rady Miejskiej w Łodzi z dnia 15 stycznia 2025 r. w sprawie Strefy Płatnego Parkowania (zmieniona uchwałami nr XX/559/25 z 3 września 2025 r. i nr XXV/717/25 z 17 grudnia 2025 r.).</p>
+      <ul class="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-sm text-slate-700">
+          <li><a class="underline underline-offset-4 hover:text-slate-900" href="https://uml.lodz.pl/komunikacja-i-transport/kierowca/parkowanie-platne/">Urząd Miasta Łodzi – Parkowanie płatne (stawki, raport z kontroli, opłata dodatkowa, FAQ)</a></li>
+          <li><a class="underline underline-offset-4 hover:text-slate-900" href="https://uml.lodz.pl/komunikacja-i-transport/kierowca/parkowanie-platne/podstawy-prawne/">Urząd Miasta Łodzi – Parkowanie płatne: podstawy prawne (uchwały Rady Miejskiej)</a></li>
+          <li><a class="underline underline-offset-4 hover:text-slate-900" href="https://lodz.pl/artykul/zmiany-w-strefie-platnego-parkowania-w-lodzi-taniej-dla-lodzian-nowy-obszar-godziny-i-ceny-65706/">Łódź.pl (portal Miasta Łodzi), 14.01.2025: „Zmiany w Strefie Płatnego Parkowania w Łodzi. Taniej dla łodzian, nowy obszar, godziny i ceny”</a></li>
+          <li><a class="underline underline-offset-4 hover:text-slate-900" href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19850140060">Ustawa z dnia 21 marca 1985 r. o drogach publicznych – art. 13, 13b, 13f (ISAP)</a></li>
+          <li><a class="underline underline-offset-4 hover:text-slate-900" href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20180000317">Ustawa z dnia 11 stycznia 2018 r. o elektromobilności i paliwach alternatywnych – art. 2 pkt 12 (ISAP)</a></li>
+          <li><a class="underline underline-offset-4 hover:text-slate-900" href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19510040028">Ustawa z dnia 18 stycznia 1951 r. o dniach wolnych od pracy (ISAP)</a></li>
+      </ul>
+      <p class="mt-4 max-w-3xl text-sm text-slate-600">Przed parkowaniem lub złożeniem wniosku sprawdź aktualne zasady w Zarządzie Dróg i Transportu w Łodzi. Serwis nie udziela porad prawnych – <a class="underline underline-offset-4" href="/o-serwisie.html">o serwisie</a>.</p>
     </div>
   </section>
 
@@ -543,12 +684,17 @@
 <footer class="border-t border-slate-200">
   <div class="wrap space-y-4 py-10 text-xs text-slate-600">
     <nav class="-ml-2 flex flex-wrap gap-x-2 text-sm" aria-label="Stopka">
-      <button type="button" data-open="dlgTerms" class="navlink underline-offset-4 hover:underline">Regulamin</button>
-      <button type="button" data-open="dlgPrivacy" class="navlink underline-offset-4 hover:underline">Polityka prywatności</button>
+      <a class="navlink underline-offset-4 hover:underline" href="/#kalkulator">Kalkulator SPP</a>
+      <a class="navlink underline-offset-4 hover:underline" href="/strefa-platnego-parkowania-lodz.html">Cennik i godziny</a>
+      <a class="navlink underline-offset-4 hover:underline" href="/oplata-dodatkowa-300-zl.html">Opłata dodatkowa 300 zł</a>
+      <a class="navlink underline-offset-4 hover:underline" href="/abonament-mieszkanca-lodz.html">Abonament mieszkańca</a>
+      <a class="navlink underline-offset-4 hover:underline" href="/o-serwisie.html">O serwisie</a>
+      <a class="navlink underline-offset-4 hover:underline" href="/polityka-prywatnosci.html">Polityka prywatności</a>
       <a class="navlink underline-offset-4 hover:underline" href="/kontakt.html">Kontakt / Reklama</a>
+      <button type="button" data-open="dlgTerms" class="navlink underline-offset-4 hover:underline">Regulamin</button>
     </nav>
-    <p><strong>Źródła danych:</strong> uchwała nr XIII/329/25 Rady Miejskiej w Łodzi z dnia 15 stycznia 2025 r. w sprawie Strefy Płatnego Parkowania (z późniejszymi zmianami), ustawa z dnia 21 marca 1985 r. o drogach publicznych (art. 13, 13b, 13f), ustawa z dnia 11 stycznia 2018 r. o elektromobilności i paliwach alternatywnych, informacje Urzędu Miasta Łodzi (uml.lodz.pl). Stawki i zasady mogą się zmienić. Przed parkowaniem lub złożeniem wniosku sprawdź aktualne dane w ZDiT.</p>
-    <p>Serwis nie jest powiązany z Urzędem Miasta Łodzi ani z Zarządem Dróg i Transportu. Wyniki kalkulatora są szacunkowe. Generator tworzy wzór pisma i nie stanowi porady prawnej. Dane wpisane w formularzach pozostają w Twojej przeglądarce.</p>
+    <p class="text-sm">Inne serwisy dla Łodzi: <a class="underline underline-offset-4 hover:text-slate-900" href="https://dziuralodz.pl/">dziuralodz.pl – zgłoś dziurę w drodze w Łodzi</a> · <a class="underline underline-offset-4 hover:text-slate-900" href="https://licealodz.pl/">licealodz.pl – licea w Łodzi</a></p>
+    <p>Serwis parkowanielodz.pl nie jest powiązany z Urzędem Miasta Łodzi ani z Zarządem Dróg i Transportu. Wyniki kalkulatora są szacunkowe. Generator tworzy wzór pisma i nie stanowi porady prawnej. Ostatnia aktualizacja: 14 grudnia 2026 r.</p>
   </div>
 </footer>
 

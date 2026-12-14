@@ -4,8 +4,15 @@
   "private": true,
   "description": "Kalkulator SPP Łódź 2026 + generator wniosku PDF do ZDiT w sprawie opłaty dodatkowej 300 zł.",
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "assets": "node scripts/assets.mjs",
     "test:verify": "node tests/verify.test.mjs",
     "test:e2e": "node tests/e2e.test.js",
-    "test": "node tests/verify.test.mjs && node tests/e2e.test.js"
+    "test": "node scripts/build.mjs && node tests/seo.test.mjs && node tests/verify.test.mjs && node tests/e2e.test.js",
+    "test:seo": "node tests/seo.test.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "tailwindcss": "^4.1.18"
   }
 }
