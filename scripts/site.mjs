@@ -10,6 +10,7 @@ export const SITE = {
   lawDate: '2026-12-14',
   operator: 'Mohammad Parsa Rezaei',
   email: 'parsa.rezaei.2014@gmail.com',
+  address: 'ul. Politechniki 3B, pok. 717, 93-590 Łódź',
   pdfPrice: '9.99',
   sisters: [
     { url: 'https://dziuralodz.pl/', name: 'dziuralodz.pl – zgłoś dziurę w drodze w Łodzi' },

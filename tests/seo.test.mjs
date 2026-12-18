@@ -48,6 +48,9 @@ for (const f of pages) {
   }
   const sisters = (h.match(/https:\/\/(dziuralodz|licealodz)\.pl\//g) || []).length;
   check(`${f}: sister-site links ≤ 3`, sisters <= 3);
+  check(`${f}: no placeholder or template text`, !/\[imię i nazwisko|\[adres\]|\[e-mail\]|\[uzupełnij|TWOJA-DOMENA|TWOJ-PROFIL|Wzór regulaminu|Wzór polityki|example\.com/.test(h));
+  check(`${f}: no empty or "#" links`, !/href=""|href="#"/.test(h));
+  check(`${f}: every price mention of the PDF is 9,99`, !/(?<![\d,])(49|19|29|99),99 zł/.test(h));
 }
 
 // sitemap.xml

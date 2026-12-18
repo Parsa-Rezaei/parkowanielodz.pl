@@ -204,6 +204,7 @@ const repl = {
   '{{FAQ}}': faqHtml, '{{RATE_ROWS}}': rateRows, '{{SOURCES}}': sourcesHtml,
   '{{UPDATED_ISO}}': SITE.updated, '{{UPDATED}}': plDateLong(SITE.updated), '{{LAWDATE}}': plDate(SITE.lawDate),
   '{{UCHWALA}}': esc(LAW.uchwala),
+  '{{OPERATOR}}': esc(SITE.operator), '{{ADDRESS}}': esc(SITE.address), '{{EMAIL}}': esc(SITE.email),
   '{{FOOTER}}': footer(`<button type="button" data-open="dlgTerms" class="navlink underline-offset-4 hover:underline">Regulamin</button>`)
 };
 for (const [k, v] of Object.entries(repl)) { if (!index.includes(k)) problems.push('index template lacks ' + k); index = index.split(k).join(v); }

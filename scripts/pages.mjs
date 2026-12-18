@@ -212,10 +212,12 @@ ${src('<a href="https://lodz.pl/artykul/zmiany-w-strefie-platnego-parkowania-w-l
 
 <h2>Cookies i podobne technologie</h2>
 <ul>
-<li><strong>Własne cookies:</strong> nie używamy.</li>
+<li><strong>Własne cookies:</strong> serwis nie ustawia żadnych własnych cookies.</li>
 <li><strong>sessionStorage i localStorage:</strong> jak opisano wyżej – niezbędne do działania formularza i pobrania zakupionego pliku.</li>
 <li><strong>Statystyki:</strong> hosting Cloudflare może zbierać anonimowe statystyki odwiedzin (Cloudflare Web Analytics), które według Cloudflare nie używają cookies ani nie identyfikują użytkowników.</li>
-<li><strong>Baner partnera:</strong> obrazek banera Rankomat jest pobierany z serwera partnera (partner.rankomat.pl), który może odnotować jego wyświetlenie. Po kliknięciu banera przechodzisz na stronę partnera, który przetwarza dane według własnej polityki prywatności.</li>
+<li><strong>Płatność:</strong> odbywa się na stronie Stripe, która stosuje własne cookies zgodnie ze swoją polityką prywatności.</li>
+<li><strong>Baner partnera (reklama, link sponsorowany):</strong> obrazek jest pobierany z serwera partner.rankomat.pl, który widzi Twój adres IP; samo wyświetlenie obrazka nie ustawia cookies. Po kliknięciu banera partner (Rankomat) ustawia na własnej domenie cookies śledzące służące do rozliczenia poleceń, po czym przechodzisz na jego stronę i obowiązuje jego polityka prywatności. Za kliknięcie lub zakup możemy otrzymać prowizję bez dodatkowych kosztów dla Ciebie.</li>
+<li><strong>Nie używamy</strong> sieci reklamowej Awin ani Google Analytics.</li>
 </ul>
 
 <h2>Hosting</h2>
