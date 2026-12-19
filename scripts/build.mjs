@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { SITE, SOURCES, FAQ, RATES, LAW, plDate, plDateLong } from './site.mjs';
+import { SITE, SOURCES, FAQ, RATES, LAW, LODZIANIN, plDate, plDateLong } from './site.mjs';
 import { PAGES } from './pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -76,6 +76,7 @@ function footer(extra = '') {
       <a class="navlink underline-offset-4 hover:underline" href="/oplata-dodatkowa-300-zl">Opłata dodatkowa 300 zł</a>
       <a class="navlink underline-offset-4 hover:underline" href="/abonament-mieszkanca-lodz">Abonament mieszkańca</a>
       <a class="navlink underline-offset-4 hover:underline" href="/o-serwisie">O serwisie</a>
+      <a class="navlink underline-offset-4 hover:underline" href="/regulamin">Regulamin</a>
       <a class="navlink underline-offset-4 hover:underline" href="/polityka-prywatnosci">Polityka prywatności</a>
       <a class="navlink underline-offset-4 hover:underline" href="/kontakt">Kontakt / Reklama</a>
       ${extra}
@@ -203,9 +204,9 @@ const repl = {
   '{{HEAD}}': head({ title: INDEX.title, description: INDEX.description, url: SITE.url + '/', jsonld: [graph, faqLd] }),
   '{{FAQ}}': faqHtml, '{{RATE_ROWS}}': rateRows, '{{SOURCES}}': sourcesHtml,
   '{{UPDATED_ISO}}': SITE.updated, '{{UPDATED}}': plDateLong(SITE.updated), '{{LAWDATE}}': plDate(SITE.lawDate),
-  '{{UCHWALA}}': esc(LAW.uchwala),
-  '{{OPERATOR}}': esc(SITE.operator), '{{ADDRESS}}': esc(SITE.address), '{{EMAIL}}': esc(SITE.email),
-  '{{FOOTER}}': footer(`<button type="button" data-open="dlgTerms" class="navlink underline-offset-4 hover:underline">Regulamin</button>`)
+  '{{UCHWALA}}': esc(LAW.uchwala), '{{LODZIANIN}}': esc(LODZIANIN),
+  '{{OPERATOR}}': esc(SITE.operator),
+  '{{FOOTER}}': footer()
 };
 for (const [k, v] of Object.entries(repl)) { if (!index.includes(k)) problems.push('index template lacks ' + k); index = index.split(k).join(v); }
 if (/\{\{[A-Z_]+\}\}/.test(index)) problems.push('unreplaced placeholder in index');
@@ -241,7 +242,7 @@ ${PAGES.filter(p => p.type === 'article').map(p => `- [${p.h1}](${SITE.url}/${p.
 
 - SPP Łódź działa od poniedziałku do piątku w godzinach 7:00–19:00; soboty, niedziele i święta ustawowo wolne od pracy (także Wigilia od 2025 r.) są bezpłatne.
 ${RATES.map(x => `- Podstrefa ${x.zone}, ${x.status}: ${x.r.slice(0, 3).map(v => v.toFixed(2).replace('.', ',')).join(' / ')} zł za 1., 2. i 3. godzinę, od 4. godziny ${x.r[3].toFixed(2).replace('.', ',')} zł.`).join('\n')}
-- Stawkę Łodzianina płacą mieszkańcy Łodzi i osoby płacące podatek w Łodzi; auta na tablicach spoza Łodzi trzeba zgłosić do ZDiT.
+- ${LODZIANIN}
 - Pojazdy elektryczne są zwolnione z opłat (art. 13 ust. 3 ustawy z dnia 21 marca 1985 r. o drogach publicznych); hybrydy płacą.
 - Opłatę za postój wnosi się w ciągu 5 minut od zaparkowania.
 - Opłata dodatkowa: 300 zł, termin z raportu z kontroli (14 dni). Wniosek o wyjaśnienie składa się do ZDiT, ul. J. Tuwima 36, 90-002 Łódź; nie jest to odwołanie.

@@ -71,7 +71,7 @@
               <label class="seg"><input class="sr-only" type="radio" name="status" value="lodzianin" checked>Łodzianin (EL / ZDiT)</label>
               <label class="seg"><input class="sr-only" type="radio" name="status" value="przyjezdny">Przyjezdny / leasing</label>
             </div>
-            <p class="hint">„Przyjezdny” to także auta mieszkańców Łodzi na obcych tablicach (np. leasing WE, DW, PO), niezgłoszone do ZDiT.</p>
+            <p class="hint">{{LODZIANIN}}</p>
           </fieldset>
 
           <fieldset>
@@ -105,7 +105,7 @@
           <div>
             <label class="lbl" for="days">Dni parkowania w miesiącu: <span id="daysOut" class="tnum font-semibold text-brand-700">20</span></label>
             <input class="range" type="range" id="days" min="1" max="22" value="20">
-            <div class="flex justify-between text-xs text-slate-500" aria-hidden="true"><span>1</span><span>22</span></div>
+            <div class="flex justify-between text-xs text-slate-500" aria-hidden="true"><span>min. 1 dzień</span><span>maks. 22 dni</span></div>
           </div>
         </form>
 
@@ -147,7 +147,7 @@
               <div class="flex items-baseline justify-between gap-3 sm:block"><p class="text-sm text-slate-600">Miesięcznie</p><p id="lossMonth" class="tnum text-lg font-semibold text-brand-800">0,00 zł</p></div>
               <div class="flex items-baseline justify-between gap-3 sm:block"><p class="text-sm text-slate-600">Rocznie</p><p id="lossYear" class="tnum text-lg font-semibold text-brand-800">0,00 zł</p></div>
             </div>
-            <p class="hint">Mieszkaniec Łodzi z tablicami innymi niż EL (np. auto w leasingu) może zgłosić pojazd do ZDiT, aby płacić stawkę Łodzianina. Warunki określa ZDiT.</p>
+            <p class="hint">{{LODZIANIN}} Warunki zgłoszenia określa ZDiT.</p>
           </div>
 
           <div class="card">
@@ -202,7 +202,7 @@
       <ol class="mt-6 max-w-3xl list-decimal space-y-3 pl-5 text-slate-700">
         <li><strong>Sprawdzamy dzień.</strong> Soboty, niedziele i święta ustawowo wolne od pracy (także Wigilia od 2025 r.) są bezpłatne.</li>
         <li><strong>Przycinamy czas do 7:00–19:00.</strong> Postój przed 7:00 i po 19:00 nie jest liczony.</li>
-        <li><strong>Dobieramy stawki</strong> według podstrefy (A albo B i C) i statusu (Łodzianin albo przyjezdny); auta elektryczne płacą 0 zł.</li>
+        <li><strong>Dobieramy stawki</strong> według podstrefy (A albo B i C) i statusu (Łodzianin albo przyjezdny – definicja pod kalkulatorem); auta elektryczne płacą 0 zł.</li>
         <li><strong>Liczymy godzinę po godzinie:</strong> 1. godzina r₁, 2. godzina r₂, 3. godzina r₃, każda kolejna r₄ = r₁. Niepełną godzinę liczymy proporcjonalnie do minut.</li>
         <li><strong>Mnożymy</strong> koszt dnia przez liczbę dni w miesiącu i przez 12 miesięcy oraz porównujemy z abonamentem mieszkańca (365 zł).</li>
       </ol>
@@ -500,7 +500,7 @@
       <span class="rounded-md bg-slate-900 px-2 py-1 text-sm font-black tracking-wider text-white">BLIK</span>
       <span class="text-sm text-slate-600">Płatność BLIK obsługuje zewnętrzny operator płatności (Stripe). Nie podajesz nam danych płatniczych. Po opłaceniu wrócisz na tę stronę i pobierzesz PDF.</span>
     </div>
-    <label class="flex gap-2 text-sm"><input id="coTerms" type="checkbox" class="mt-1 h-4 w-4 accent-brand-700"> <span>Akceptuję <button type="button" data-open="dlgTerms" class="underline">Regulamin</button> i zapoznałem/am się z <button type="button" data-open="dlgPrivacy" class="underline">Polityką prywatności</button>.</span></label>
+    <label class="flex gap-2 text-sm"><input id="coTerms" type="checkbox" class="mt-1 h-4 w-4 accent-brand-700"> <span>Akceptuję <a href="/regulamin" target="_blank" rel="noopener" class="underline">Regulaminem</a> (nowa karta) i zapoznałem/am się z <a href="/polityka-prywatnosci" target="_blank" rel="noopener" class="underline">Polityką prywatności</a>.</span></label>
     <label class="flex gap-2 text-sm"><input id="coWithdraw" type="checkbox" class="mt-1 h-4 w-4 accent-brand-700"> <span>Żądam dostarczenia treści cyfrowej (pliku PDF) przed upływem terminu do odstąpienia od umowy i przyjmuję do wiadomości, że wraz z rozpoczęciem jej dostarczania tracę prawo odstąpienia od umowy (art. 38 pkt 13 ustawy o prawach konsumenta).</span></label>
     <p id="coError" class="text-sm font-semibold text-red-700" role="alert" hidden></p>
     <p id="coUnavailable" class="rounded-lg bg-slate-100 p-3 text-sm text-slate-700" hidden>Sprzedaż chwilowo niedostępna – nie pobraliśmy żadnych środków. Kalkulator i podgląd wniosku działają bezpłatnie.</p>
@@ -508,34 +508,6 @@
     <button type="button" id="coPay" class="btn mt-2 w-full bg-amber-400 py-3.5 text-base font-extrabold text-slate-900 hover:bg-amber-300 focus-visible:ring-amber-500">Zamawiam z obowiązkiem zapłaty – <span data-price>9,99 zł</span></button>
     <p class="text-center text-xs text-slate-600">Sprzedawca: <span data-seller="name">{{OPERATOR}}</span></p>
   </form>
-</dialog>
-
-<!-- MODAL: REGULAMIN -->
-<dialog id="dlgTerms" class="m-auto max-h-[85vh] w-[min(92vw,760px)] rounded-2xl p-0 shadow-2xl" aria-labelledby="terms-h">
-  <div class="space-y-3 p-6 text-sm text-slate-700">
-    <div class="flex items-start justify-between gap-3"><h3 id="terms-h" class="text-lg font-bold text-slate-900">Regulamin serwisu</h3><button type="button" data-close class="rounded-md px-2 text-2xl leading-none text-slate-600 hover:bg-slate-100" aria-label="Zamknij">×</button></div>
-    <p><strong>§ 1. Usługodawca.</strong> Serwis dostępny pod adresem <span data-site-url>parkowanielodz.pl</span> prowadzi <span data-seller="name">{{OPERATOR}}</span>, <span data-seller="address">{{ADDRESS}}</span>, e-mail: <span data-seller="email">{{EMAIL}}</span><span data-seller="nipLine"></span> („Usługodawca”). Serwis nie jest powiązany z Urzędem Miasta Łodzi ani z Zarządem Dróg i Transportu w Łodzi.</p>
-    <p><strong>§ 2. Usługi.</strong> 1. Bezpłatnie: kalkulator kosztów postoju i abonamentu w Strefie Płatnego Parkowania w Łodzi, tabela stawek, licznik terminu i podgląd wniosku. 2. Odpłatnie: wygenerowanie pliku PDF wniosku do ZDiT w sprawie opłaty dodatkowej na podstawie danych wprowadzonych przez Użytkownika, w cenie <span data-price>9,99 zł</span> brutto. 3. Serwis ma charakter informacyjny i nie stanowi porady prawnej. Usługodawca nie gwarantuje anulowania opłaty dodatkowej ani określonego rozstrzygnięcia ZDiT; za treść danych wprowadzonych do pisma odpowiada Użytkownik.</p>
-    <p><strong>§ 3. Wymagania techniczne.</strong> Urządzenie z dostępem do internetu, aktualna przeglądarka z włączoną obsługą JavaScript i możliwość zapisu plików PDF.</p>
-    <p><strong>§ 4. Zawarcie umowy i płatność.</strong> Umowa o dostarczenie treści cyfrowej zostaje zawarta z chwilą złożenia zamówienia przyciskiem „Zamawiam z obowiązkiem zapłaty”. Płatności BLIK obsługuje zewnętrzny operator płatności. Treść cyfrowa jest dostarczana niezwłocznie po potwierdzeniu płatności – przez udostępnienie pobrania pliku PDF w przeglądarce Użytkownika; dostęp do ponownego pobierania trwa 30 dni w tej samej przeglądarce, w której złożono zamówienie.</p>
-    <p><strong>§ 5. Odstąpienie od umowy.</strong> Konsumentowi przysługuje prawo odstąpienia od umowy w terminie 14 dni. Prawo to nie przysługuje, jeżeli dostarczanie treści cyfrowej rozpoczęło się za wyraźną i uprzednią zgodą konsumenta, który został poinformowany przed rozpoczęciem świadczenia, że po jego spełnieniu utraci prawo odstąpienia od umowy, i przyjął to do wiadomości, a Usługodawca przekazał potwierdzenie zawarcia umowy (art. 38 pkt 13 ustawy z dnia 30 maja 2014 r. o prawach konsumenta).</p>
-    <p><strong>§ 6. Reklamacje.</strong> Reklamacje, w tym dotyczące zgodności treści cyfrowej z umową, można składać na adres e-mail Usługodawcy. Usługodawca odpowiada na reklamację w terminie 14 dni od jej otrzymania.</p>
-    <p><strong>§ 7. Postanowienia końcowe.</strong> Do umów stosuje się prawo polskie. Konsument może skorzystać z pozasądowych sposobów rozpatrywania sporów, m.in. z pomocy miejskiego lub powiatowego rzecznika konsumentów albo Inspekcji Handlowej. Zasady przetwarzania danych określa Polityka prywatności.</p>
-  </div>
-</dialog>
-
-<!-- MODAL: POLITYKA PRYWATNOŚCI -->
-<dialog id="dlgPrivacy" class="m-auto max-h-[85vh] w-[min(92vw,760px)] rounded-2xl p-0 shadow-2xl" aria-labelledby="privacy-h">
-  <div class="space-y-3 p-6 text-sm text-slate-700">
-    <div class="flex items-start justify-between gap-3"><h3 id="privacy-h" class="text-lg font-bold text-slate-900">Polityka prywatności</h3><button type="button" data-close class="rounded-md px-2 text-2xl leading-none text-slate-600 hover:bg-slate-100" aria-label="Zamknij">×</button></div>
-    <p><strong>Administrator.</strong> Administratorem danych jest <span data-seller="name">{{OPERATOR}}</span>, <span data-seller="address">{{ADDRESS}}</span>, e-mail: <span data-seller="email">{{EMAIL}}</span>.</p>
-    <p><strong>Dane w formularzach.</strong> Dane wpisywane do kalkulatora i generatora wniosku (imię i nazwisko, adres, numer rejestracyjny, numer raportu z kontroli itp.) są przetwarzane wyłącznie lokalnie w Twojej przeglądarce i nie są przesyłane do Administratora. Plik PDF jest generowany na Twoim urządzeniu. Formularz jest przechowywany wyłącznie w pamięci bieżącej karty przeglądarki (sessionStorage), aby nie zniknął podczas płatności, i jest usuwany po zamknięciu karty.</p>
-    <p><strong>Płatności.</strong> Płatność obsługuje zewnętrzny operator płatności (Stripe), który przetwarza dane płatnicze jako odrębny administrator. Administrator otrzymuje od operatora dane transakcji (np. adres e-mail, kwotę, identyfikator płatności) w celu wykonania umowy (art. 6 ust. 1 lit. b RODO) oraz realizacji obowiązków podatkowych i rachunkowych (art. 6 ust. 1 lit. c RODO). W pamięci przeglądarki (localStorage) zapisywany jest wyłącznie losowy identyfikator zamówienia i identyfikator płatności – bez danych osobowych – aby umożliwić ponowne pobranie opłaconego pliku.</p>
-    <p><strong>Cookies.</strong> Serwis nie ustawia własnych plików cookies. Płatność odbywa się na stronie Stripe, która stosuje własne cookies zgodnie ze swoją polityką prywatności. Baner partnera jest obrazkiem ładowanym z serwera partner.rankomat.pl; samo wyświetlenie obrazka nie ustawia cookies, ale serwer partnera widzi Twój adres IP. Po kliknięciu baneru partner (Rankomat) ustawia na własnej domenie cookies śledzące, które służą do rozliczenia poleceń. Serwis nie korzysta z sieci reklamowej Awin ani z Google Analytics.</p>
-    <p><strong>Hosting i statystyki.</strong> Dostawca hostingu (Cloudflare) może rejestrować techniczne dane połączeń (np. adres IP, czas żądania) w celu zapewnienia bezpieczeństwa serwisu (art. 6 ust. 1 lit. f RODO) oraz zbierać anonimowe statystyki odwiedzin (Cloudflare Web Analytics), które według Cloudflare nie używają cookies.</p>
-    <p><strong>Linki partnerskie.</strong> Baner jest oznaczony jako reklama (link sponsorowany). Po kliknięciu przechodzisz na stronę partnera, który przetwarza dane na podstawie własnej polityki prywatności. Za kliknięcie lub zakup możemy otrzymać prowizję bez dodatkowych kosztów dla Ciebie.</p>
-    <p><strong>Twoje prawa.</strong> Przysługuje Ci prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia, sprzeciwu oraz skargi do Prezesa Urzędu Ochrony Danych Osobowych.</p>
-  </div>
 </dialog>
 
 <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-slate-900 px-4 py-3 text-sm text-white shadow-xl" role="status" hidden></div>

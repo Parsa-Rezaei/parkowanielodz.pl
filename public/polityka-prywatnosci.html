@@ -105,7 +105,8 @@
 <h2>Cookies i podobne technologie</h2>
 <ul>
 <li><strong>Własne cookies:</strong> serwis nie ustawia żadnych własnych cookies.</li>
-<li><strong>sessionStorage i localStorage:</strong> jak opisano wyżej – niezbędne do działania formularza i pobrania zakupionego pliku.</li>
+<li><strong>sessionStorage:</strong> dane formularza bieżącej karty (usuwane po jej zamknięciu), aby nie zniknęły podczas płatności.</li>
+<li><strong>localStorage:</strong> wyłącznie losowy identyfikator zamówienia i identyfikator płatności Stripe (bez danych osobowych) – po opłaceniu pozwalają pobrać plik ponownie przez 30 dni w tej samej przeglądarce. Przy każdym pobraniu serwer sprawdza płatność w Stripe.</li>
 <li><strong>Statystyki:</strong> hosting Cloudflare może zbierać anonimowe statystyki odwiedzin (Cloudflare Web Analytics), które według Cloudflare nie używają cookies ani nie identyfikują użytkowników.</li>
 <li><strong>Płatność:</strong> odbywa się na stronie Stripe, która stosuje własne cookies zgodnie ze swoją polityką prywatności.</li>
 <li><strong>Baner partnera (reklama, link sponsorowany):</strong> obrazek jest pobierany z serwera partner.rankomat.pl, który widzi Twój adres IP; samo wyświetlenie obrazka nie ustawia cookies. Po kliknięciu banera partner (Rankomat) ustawia na własnej domenie cookies śledzące służące do rozliczenia poleceń, po czym przechodzisz na jego stronę i obowiązuje jego polityka prywatności. Za kliknięcie lub zakup możemy otrzymać prowizję bez dodatkowych kosztów dla Ciebie.</li>
@@ -128,6 +129,7 @@
       <a class="navlink underline-offset-4 hover:underline" href="/oplata-dodatkowa-300-zl">Opłata dodatkowa 300 zł</a>
       <a class="navlink underline-offset-4 hover:underline" href="/abonament-mieszkanca-lodz">Abonament mieszkańca</a>
       <a class="navlink underline-offset-4 hover:underline" href="/o-serwisie">O serwisie</a>
+      <a class="navlink underline-offset-4 hover:underline" href="/regulamin">Regulamin</a>
       <a class="navlink underline-offset-4 hover:underline" href="/polityka-prywatnosci">Polityka prywatności</a>
       <a class="navlink underline-offset-4 hover:underline" href="/kontakt">Kontakt / Reklama</a>
       

@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, FAQ, RATES } from '../scripts/site.mjs';
+import { SITE, FAQ, RATES, LODZIANIN } from '../scripts/site.mjs';
 
 const PUB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public');
 let failures = 0;
@@ -67,6 +67,20 @@ check('llms.txt: markdown with name, purpose, pages, sources, last update', llms
 const app = fs.readFileSync(path.join(PUB, 'assets/app.js'), 'utf8');
 const g = v => Math.round(v * 100);
 check('rates in guides = rates in calculator (app.js)', app.includes(`A: { lodzianin: [${RATES[0].r.map(g).join(', ')}], przyjezdny: [${RATES[1].r.map(g).join(', ')}] }`) && app.includes(`B: { lodzianin: [${RATES[2].r.map(g).join(', ')}], przyjezdny: [${RATES[3].r.map(g).join(', ')}] }`));
+// jedna definicja Łodzianina, dane sprzedawcy, stopka, etykiety suwaka
+const rd = f => fs.readFileSync(path.join(PUB, f), 'utf8');
+const decodeAll = t => decode(t);
+for (const f of ['index.html', 'strefa-platnego-parkowania-lodz.html', 'abonament-mieszkanca-lodz.html']) check(`${f}: contains the single Łodzianin definition verbatim`, decodeAll(rd(f)).includes(LODZIANIN));
+check('llms.txt: contains the Łodzianin definition', rd('llms.txt').includes(LODZIANIN));
+check('FAQ answer about Łodzianin = definition', FAQ.some(([q, a]) => /Łodzianina/.test(q) && a === LODZIANIN));
+const cfg = rd('assets/config.js');
+check('config.js seller = seller shown on pages (name, address, e-mail)', cfg.includes(`name: '${SITE.operator}'`) && cfg.includes(`address: '${SITE.address}'`) && cfg.includes(`email: '${SITE.email}'`));
+check('regulamin page shows seller data', rd('regulamin.html').includes(SITE.operator) && rd('regulamin.html').includes(SITE.address) && rd('regulamin.html').includes(SITE.email));
+const idx = rd('index.html');
+check('home: footer links to /regulamin and /polityka-prywatnosci pages (no pop-ups)', idx.includes('href="/regulamin"') && idx.includes('href="/polityka-prywatnosci"') && !idx.includes('dlgTerms') && !idx.includes('dlgPrivacy'));
+check('home: slider labels are explicit (no bare "1" and "22")', !idx.includes('<span>1</span><span>22</span>') && idx.includes('min. 1 dzień') && idx.includes('maks. 22 dni'));
+check('home: Źródła link has a target', idx.includes('href="#zrodla"') && idx.includes('id="zrodla"'));
+check('privacy page explains order-id storage (localStorage) and form storage (sessionStorage)', /localStorage[\s\S]*identyfikator zamówienia/.test(rd('polityka-prywatnosci.html')) && rd('polityka-prywatnosci.html').includes('sessionStorage'));
 // icons / og image
 for (const f of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.png', 'site.webmanifest']) check(`asset ${f} exists`, fs.existsSync(path.join(PUB, f)));
 const og = fs.readFileSync(path.join(PUB, 'og-image.png'));

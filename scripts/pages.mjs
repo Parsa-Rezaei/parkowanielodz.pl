@@ -1,5 +1,5 @@
 // Treść podstron (generowane przez scripts/build.mjs do katalogu public/).
-import { SITE, LAW, RATES, zl, plDate } from './site.mjs';
+import { SITE, LAW, RATES, LODZIANIN, zl, plDate } from './site.mjs';
 
 const rateRows = RATES.map(x => `<tr><td>${x.zone}</td><td>${x.status}</td>${x.r.map(v => `<td class="num">${zl(v)}</td>`).join('')}<td class="num">${zl(x.r[0] + x.r[1] + x.r[2])}</td></tr>`).join('\n');
 export const RATE_TABLE = `<div class="tablewrap"><table class="doc-table">
@@ -45,7 +45,7 @@ ${RATE_TABLE}
 <p>Granice strefy zmieniały się kilka razy, ostatnio uchwałą nr XXV/717/25 z 17 grudnia 2025 r., która dodała kolejne ulice. Rozstrzygające jest oznakowanie na miejscu: znak D-44 „strefa płatnego parkowania” na wjeździe do strefy i D-45 na wyjeździe. Mapę strefy publikuje Zarząd Dróg i Transportu (ZDiT).</p>
 
 <h2>Łodzianin czy przyjezdny?</h2>
-<p>Niższą stawkę płacą mieszkańcy Łodzi oraz osoby, które rozliczają podatek w Łodzi. Różnica wynosi około 1 zł za godzinę: w podstrefie A Łodzianin płaci za pierwszą godzinę 6,00 zł, a przyjezdny 6,90 zł. Jeśli jeździsz autem na tablicach spoza Łodzi (np. w leasingu na tablicach WE, DW czy PO), zgłoś pojazd do ZDiT – inaczej system policzy stawkę dla przyjezdnych. Przy 20 dniach parkowania w miesiącu po 8 godzin w podstrefie A różnica to ponad 1800 zł rocznie.</p>
+<p>${LODZIANIN} Różnica wynosi około 1 zł za godzinę: w podstrefie A Łodzianin płaci za pierwszą godzinę 6,00 zł, a przyjezdny 6,90 zł. Przy 20 dniach parkowania w miesiącu po 8 godzin w podstrefie A różnica to ponad 1800 zł rocznie.</p>
 
 <h2>Kto nie płaci?</h2>
 <ul>
@@ -143,7 +143,7 @@ ${src('<a href="https://uml.lodz.pl/komunikacja-i-transport/kierowca/parkowanie-
 <p>Abonament kwartalny dla całej strefy (1000 zł) to około 4000 zł rocznie, a abonament mieszkańca – 365 zł. Jeśli więc mieszkasz w strefie i parkujesz pod domem regularnie, abonament mieszkańca jest najtańszą opcją; jeśli tylko dojeżdżasz do pracy w centrum, porównaj bilety z abonamentem kwartalnym albo z dojazdem komunikacją miejską.</p>
 
 <h2>Abonament a stawka Łodzianina</h2>
-<p>Jeśli nie mieszkasz w strefie, abonament mieszkańca nie jest dla Ciebie, ale nadal możesz płacić niższą stawkę Łodzianina – jeśli mieszkasz w Łodzi lub rozliczasz w niej podatek. Gdy jeździsz autem na tablicach spoza Łodzi, zgłoś je do ZDiT. W podstrefie A różnica między stawką przyjezdnego a Łodzianina to 0,90–1,20 zł za każdą godzinę.</p>
+<p>Jeśli nie mieszkasz w strefie, abonament mieszkańca nie jest dla Ciebie, ale nadal możesz płacić niższą stawkę Łodzianina. ${LODZIANIN} W podstrefie A różnica między stawką przyjezdnego a Łodzianina to 0,90–1,20 zł za każdą godzinę.</p>
 
 <h2>Jak kupić abonament?</h2>
 <ol>
@@ -192,6 +192,42 @@ ${src('<a href="https://lodz.pl/artykul/zmiany-w-strefie-platnego-parkowania-w-l
 `
   },
   {
+    slug: 'regulamin',
+    type: 'webpage',
+    title: 'Regulamin serwisu parkowanielodz.pl – sprzedaż pliku PDF',
+    description: 'Regulamin parkowanielodz.pl: usługi bezpłatne i płatny plik PDF wniosku do ZDiT, płatność BLIK przez Stripe, odstąpienie od umowy, reklamacje i dane sprzedawcy.',
+    h1: 'Regulamin serwisu',
+    crumb: 'Regulamin',
+    body: `
+<p class="answer">Serwis parkowanielodz.pl oferuje bezpłatny kalkulator oraz płatny plik PDF wniosku do ZDiT (${SITE.pdfPrice.replace('.', ',')} zł). Poniżej zasady korzystania, płatności, odstąpienia od umowy i reklamacji.</p>
+
+<h2>§ 1. Usługodawca</h2>
+<p>Serwis dostępny pod adresem parkowanielodz.pl prowadzi ${SITE.operator}, ${SITE.address}, e-mail: <a href="mailto:${SITE.email}">${SITE.email}</a> („Usługodawca”). Serwis nie jest powiązany z Urzędem Miasta Łodzi ani z Zarządem Dróg i Transportu w Łodzi.</p>
+
+<h2>§ 2. Usługi</h2>
+<ol>
+<li>Bezpłatnie: kalkulator kosztów postoju i abonamentu w Strefie Płatnego Parkowania w Łodzi, tabela stawek, poradniki, licznik terminu i podgląd wniosku.</li>
+<li>Odpłatnie: wygenerowanie pliku PDF wniosku do ZDiT w sprawie opłaty dodatkowej na podstawie danych wprowadzonych przez Użytkownika, w cenie ${SITE.pdfPrice.replace('.', ',')} zł brutto.</li>
+<li>Serwis ma charakter informacyjny i nie stanowi porady prawnej. Usługodawca nie gwarantuje anulowania opłaty dodatkowej ani określonego rozstrzygnięcia ZDiT; za treść danych wprowadzonych do pisma odpowiada Użytkownik.</li>
+</ol>
+
+<h2>§ 3. Wymagania techniczne</h2>
+<p>Urządzenie z dostępem do internetu, aktualna przeglądarka z włączoną obsługą JavaScript i możliwość zapisu plików PDF.</p>
+
+<h2>§ 4. Zawarcie umowy i płatność</h2>
+<p>Umowa o dostarczenie treści cyfrowej zostaje zawarta z chwilą złożenia zamówienia przyciskiem „Zamawiam z obowiązkiem zapłaty”. Płatności BLIK obsługuje zewnętrzny operator płatności (Stripe). Treść cyfrowa jest dostarczana niezwłocznie po potwierdzeniu płatności – przez udostępnienie pobrania pliku PDF w przeglądarce Użytkownika; dostęp do ponownego pobierania trwa 30 dni w tej samej przeglądarce, w której złożono zamówienie.</p>
+
+<h2>§ 5. Odstąpienie od umowy</h2>
+<p>Konsumentowi przysługuje prawo odstąpienia od umowy w terminie 14 dni. Prawo to nie przysługuje, jeżeli dostarczanie treści cyfrowej rozpoczęło się za wyraźną i uprzednią zgodą konsumenta, który został poinformowany przed rozpoczęciem świadczenia, że po jego spełnieniu utraci prawo odstąpienia od umowy, i przyjął to do wiadomości, a Usługodawca przekazał potwierdzenie zawarcia umowy (art. 38 pkt 13 ustawy z dnia 30 maja 2014 r. o prawach konsumenta). Zgodę i oświadczenie składasz przed płatnością, zaznaczając odpowiednie pola w oknie zamówienia.</p>
+
+<h2>§ 6. Reklamacje</h2>
+<p>Reklamacje, w tym dotyczące zgodności treści cyfrowej z umową, można składać na adres e-mail Usługodawcy: <a href="mailto:${SITE.email}">${SITE.email}</a>. Usługodawca odpowiada na reklamację w terminie 14 dni od jej otrzymania.</p>
+
+<h2>§ 7. Postanowienia końcowe</h2>
+<p>Do umów stosuje się prawo polskie. Konsument może skorzystać z pozasądowych sposobów rozpatrywania sporów, m.in. z pomocy miejskiego lub powiatowego rzecznika konsumentów albo Inspekcji Handlowej. Zasady przetwarzania danych określa <a href="/polityka-prywatnosci">polityka prywatności</a>.</p>
+`
+  },
+  {
     slug: 'polityka-prywatnosci',
     type: 'webpage',
     title: 'Polityka prywatności i cookies – parkowanielodz.pl',
@@ -213,7 +249,8 @@ ${src('<a href="https://lodz.pl/artykul/zmiany-w-strefie-platnego-parkowania-w-l
 <h2>Cookies i podobne technologie</h2>
 <ul>
 <li><strong>Własne cookies:</strong> serwis nie ustawia żadnych własnych cookies.</li>
-<li><strong>sessionStorage i localStorage:</strong> jak opisano wyżej – niezbędne do działania formularza i pobrania zakupionego pliku.</li>
+<li><strong>sessionStorage:</strong> dane formularza bieżącej karty (usuwane po jej zamknięciu), aby nie zniknęły podczas płatności.</li>
+<li><strong>localStorage:</strong> wyłącznie losowy identyfikator zamówienia i identyfikator płatności Stripe (bez danych osobowych) – po opłaceniu pozwalają pobrać plik ponownie przez 30 dni w tej samej przeglądarce. Przy każdym pobraniu serwer sprawdza płatność w Stripe.</li>
 <li><strong>Statystyki:</strong> hosting Cloudflare może zbierać anonimowe statystyki odwiedzin (Cloudflare Web Analytics), które według Cloudflare nie używają cookies ani nie identyfikują użytkowników.</li>
 <li><strong>Płatność:</strong> odbywa się na stronie Stripe, która stosuje własne cookies zgodnie ze swoją polityką prywatności.</li>
 <li><strong>Baner partnera (reklama, link sponsorowany):</strong> obrazek jest pobierany z serwera partner.rankomat.pl, który widzi Twój adres IP; samo wyświetlenie obrazka nie ustawia cookies. Po kliknięciu banera partner (Rankomat) ustawia na własnej domenie cookies śledzące służące do rozliczenia poleceń, po czym przechodzisz na jego stronę i obowiązuje jego polityka prywatności. Za kliknięcie lub zakup możemy otrzymać prowizję bez dodatkowych kosztów dla Ciebie.</li>

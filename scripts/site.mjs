@@ -18,6 +18,9 @@ export const SITE = {
   ]
 };
 
+// Jedna definicja Łodzianina – używana we wszystkich miejscach serwisu (test sprawdza, że występuje dosłownie).
+export const LODZIANIN = 'Łodzianin to mieszkaniec Łodzi lub osoba płacąca w Łodzi podatek (pojazd na tablicach EL lub zgłoszony do ZDiT). Auta na innych tablicach, np. w leasingu (WE, DW, PO), trzeba zgłosić do ZDiT – inaczej płacisz stawkę przyjezdnego.';
+
 export const plDate = iso => { const [y, m, d] = iso.split('-'); return `${d}.${m}.${y}`; };
 const MONTHS = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
 export const plDateLong = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y} r.`; };
@@ -59,7 +62,7 @@ export const FAQ = [
   ['Ile kosztują 3 godziny parkowania w centrum Łodzi?',
     'W podstrefie A 21,80 zł dla Łodzianina i 24,90 zł dla przyjezdnego. W podstrefach B i C 18,20 zł dla Łodzianina i 21,80 zł dla przyjezdnego.'],
   ['Kto płaci w łódzkiej strefie niższą stawkę Łodzianina?',
-    'Mieszkańcy Łodzi i osoby płacące podatek w Łodzi. Samochód na tablicach spoza Łodzi (np. w leasingu) trzeba zgłosić do Zarządu Dróg i Transportu, inaczej system nalicza stawkę dla przyjezdnych.'],
+    LODZIANIN],
   ['Czy samochody elektryczne płacą za parkowanie w SPP w Łodzi?',
     'Nie. Pojazdy elektryczne w rozumieniu art. 2 pkt 12 ustawy z dnia 11 stycznia 2018 r. o elektromobilności i paliwach alternatywnych są zwolnione z opłat na podstawie art. 13 ust. 3 ustawy z dnia 21 marca 1985 r. o drogach publicznych. Hybrydy, także plug-in, płacą.'],
   ['Ile mam czasu na opłacenie postoju po zaparkowaniu?',
