@@ -150,20 +150,15 @@ const built = PAGES.map(page);
 
 simplePage('kontakt', {
   title: 'Kontakt i reklama – parkowanielodz.pl, kalkulator SPP Łódź',
-  description: 'Kontakt z serwisem parkowanielodz.pl: reklama i współpraca dla firm z centrum Łodzi – parkingi, myjnie, warsztaty. Telefon, WhatsApp i SMS: +48 579 139 744.',
+  description: 'Kontakt z serwisem parkowanielodz.pl: reklama i współpraca dla firm z centrum Łodzi – parkingi, myjnie, warsztaty. Napisz do nas e-mail z propozycją współpracy.',
   robots: 'index, follow', crumb: 'Kontakt',
   body: `  <nav class="crumbs" aria-label="Ścieżka"><a href="/">Strona główna</a> <span aria-hidden="true">›</span> <span aria-current="page">Kontakt</span></nav>
   <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Kontakt</h1>
-  <p class="mt-3 max-w-xl text-slate-600">Masz pytanie o serwis albo chcesz się u nas zareklamować? Napisz lub zadzwoń. Sprawy ogólne: <a class="font-medium text-brand-700 underline underline-offset-4" href="mailto:${SITE.email}">${SITE.email}</a>.</p>
+  <p class="mt-3 max-w-xl text-slate-600">Masz pytanie o serwis albo chcesz się u nas zareklamować? Napisz e-mail. Sprawy ogólne: <a class="font-medium text-brand-700 underline underline-offset-4" href="mailto:${SITE.email}">${SITE.email}</a>.</p>
   <section class="card mt-8 max-w-xl" aria-labelledby="ads-h">
     <h2 id="ads-h" class="text-xl font-semibold">Reklama i współpraca</h2>
     <p class="mt-2 text-slate-600">Parking, myjnia, warsztat w centrum Łodzi? Dotrzyj do kierowców, którzy parkują w strefie.</p>
-    <p class="mt-5 text-sm text-slate-600">Telefon (WhatsApp / SMS)</p>
-    <p class="text-2xl font-semibold tracking-tight"><a class="underline-offset-4 hover:underline" href="tel:+48579139744">+48 579 139 744</a></p>
-    <div class="mt-5 grid gap-3 sm:flex">
-      <a class="btn btn-primary btn-lg" href="https://wa.me/48579139744" rel="noopener">Napisz na WhatsApp</a>
-      <a class="btn btn-ghost btn-lg" href="sms:+48579139744">Wyślij SMS</a>
-    </div>
+    <p class="mt-5">E-mail: <!--email_off--><a class="font-medium text-brand-700 underline underline-offset-4" href="mailto:parsa.rezaei.2014@gmail.com?subject=Reklama">parsa.rezaei.2014@gmail.com</a><!--/email_off--></p>
   </section>
   <p class="mt-8 max-w-xl text-sm text-slate-600">Kto prowadzi serwis i skąd bierzemy dane: <a class="font-medium text-brand-700 underline underline-offset-4" href="/o-serwisie">O serwisie</a>.</p>`
 });
