@@ -28,8 +28,7 @@
   <section class="wrap pt-8 pb-10 sm:pt-16 sm:pb-16">
     <p class="text-sm font-medium text-brand-700">Łódź · Strefa Płatnego Parkowania · 2026</p>
     <h1 class="mt-3 max-w-3xl text-[1.65rem] font-bold leading-tight tracking-tight sm:text-5xl">
-      Kalkulator Strefy Płatnego Parkowania (SPP) Łódź 2026
-      <span class="mt-2 block text-lg font-semibold text-slate-600 sm:text-2xl">+ Generator odwołania od opłaty dodatkowej 300 zł (ZDiT)</span>
+      Kalkulator strefy płatnego parkowania Łódź 2026/2027
     </h1>
     <p class="mt-4 max-w-2xl text-base text-slate-700 sm:text-lg">W Łodzi za postój w Strefie Płatnego Parkowania płacisz od poniedziałku do piątku w godz. 7:00–19:00; w weekendy i święta parkowanie jest bezpłatne. Pierwsza godzina kosztuje od 5,00 zł (podstrefy B i C, Łodzianin) do 6,90 zł (podstrefa A, przyjezdny), a za brak biletu ZDiT nalicza opłatę dodatkową 300 zł. Poniżej policzysz dokładny koszt i przygotujesz wniosek do ZDiT.</p>
     <p class="mt-3 text-sm text-slate-600">Stan prawny na: {{LAWDATE}} · Ostatnia aktualizacja: <time datetime="{{UPDATED_ISO}}">{{UPDATED}}</time> · <a class="underline underline-offset-4" href="#zrodla">Źródła</a></p>
@@ -44,8 +43,20 @@
       <li><strong class="text-slate-900">300 zł / 14 dni</strong><br>opłata dodatkowa</li>
       <li><strong class="text-slate-900">365 zł / rok</strong><br>abonament mieszkańca</li>
     </ul>
-    <p class="mt-6 max-w-2xl text-sm text-slate-500">Liczymy co do minuty w podstrefach A, B i C, pokazujemy różnicę między stawką Łodzianina a przyjezdnego i porównujemy koszty z abonamentem. Obliczenia działają w przeglądarce, a dane z formularzy nie są nigdzie wysyłane.</p>
+    <p class="mt-6 max-w-2xl text-sm text-slate-500">Liczymy co do minuty w podstrefach A, B i C, pokazujemy różnicę między stawką Łodzianina a przyjezdnego i porównujemy koszty z abonamentem. Obliczenia działają w przeglądarce, a dane z formularzy formularz ich nigdzie nie wysyła.</p>
   </section>
+
+  <section class="wrap pb-10" aria-labelledby="skrot-h">
+    <div class="max-w-2xl rounded-2xl border border-slate-200 p-5">
+      <h2 id="skrot-h" class="h3">W skrócie</h2>
+      <p class="mt-2 text-slate-700">Płacisz w dni robocze od poniedziałku do piątku, 7:00–19:00. Za brak opłaty grozi 300 zł. Abonament mieszkańca strefy kosztuje 365 zł rocznie.</p>
+      <div class="mt-3 overflow-x-auto"><table class="w-full text-sm">
+        <thead><tr><th class="py-1 text-left">1. godzina</th><th class="py-1 text-right">Łodzianin</th><th class="py-1 text-right">Przyjezdny</th></tr></thead>
+        <tbody><tr><td class="py-1">Podstrefa A</td><td class="py-1 text-right">6,00 zł</td><td class="py-1 text-right">6,90 zł</td></tr><tr><td class="py-1">Podstrefy B i C</td><td class="py-1 text-right">5,00 zł</td><td class="py-1 text-right">6,00 zł</td></tr></tbody>
+      </table></div>
+    </div>
+  </section>
+
 
   <!-- FEATURE 1: CALCULATOR -->
   <section id="kalkulator" class="section" aria-labelledby="calc-h">

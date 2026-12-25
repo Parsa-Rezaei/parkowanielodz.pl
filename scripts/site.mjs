@@ -5,7 +5,7 @@ export const SITE = {
   name: 'parkowanielodz.pl',
   url: 'https://parkowanielodz.pl',
   // Data ostatniej aktualizacji treści (dateModified, „Ostatnia aktualizacja”, lastmod w sitemap.xml)
-  updated: '2026-12-14',
+  updated: '2026-12-25',
   // Stan prawny, na który sprawdzono stawki i przepisy
   lawDate: '2026-12-14',
   operator: 'Mohammad Parsa Rezaei',

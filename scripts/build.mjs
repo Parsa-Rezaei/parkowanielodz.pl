@@ -184,8 +184,8 @@ simplePage('404', {
 
 /* ---------- strona główna (szablon src/index.html) ---------- */
 const INDEX = {
-  title: 'Kalkulator SPP Łódź 2026 – cennik, opłata 300 zł, wniosek',
-  description: 'Policz koszt parkowania w SPP Łódź 2026 co do minuty (podstrefy A, B, C, stawka Łodzianina) i przygotuj wniosek do ZDiT w sprawie opłaty dodatkowej 300 zł.'
+  title: 'Kalkulator SPP Łódź 2026/2027 – cennik i opłata 300 zł',
+  description: 'Policz co do minuty koszt parkowania w SPP Łódź (podstrefy A, B, C, Łodzianin i przyjezdny) i przygotuj wniosek do ZDiT w sprawie opłaty 300 zł.'
 };
 checkMeta('index', INDEX.title, INDEX.description);
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
