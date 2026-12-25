@@ -12,7 +12,7 @@ const PUB = path.join(ROOT, 'public');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const problems = [];
 
-export const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob: https://partner.rankomat.pl; connect-src 'self' https://cloudflareinsights.com; font-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'";
+export const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://aiweblifting.com; style-src 'self'; img-src 'self' data: blob: https://partner.rankomat.pl https://aiweblifting.com; connect-src 'self' https://cloudflareinsights.com https://aiweblifting.com wss://aiweblifting.com; font-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://aiweblifting.com; media-src https://aiweblifting.com https://storage.googleapis.com";
 
 const ORG = { '@type': 'Organization', '@id': SITE.url + '/#organization', name: SITE.name, url: SITE.url + '/', email: SITE.email, logo: SITE.url + '/icon-512.png' };
 
@@ -115,7 +115,8 @@ ${p.body}
   </article>
 </main>
 ${footer()}
-${p.type === 'article' ? '' : ''}</body>
+<script src="https://aiweblifting.com/widget.js" data-client="parkowanielodz-pl" data-token="73bfca5c-4a58-4b04-9ad4-5b7f0cace28e" async></script>
+</body>
 </html>
 `;
   fs.writeFileSync(path.join(PUB, p.slug + '.html'), html);
@@ -137,6 +138,7 @@ ${HEADER}
 ${body}
 </main>
 ${footer()}
+<script src="https://aiweblifting.com/widget.js" data-client="parkowanielodz-pl" data-token="73bfca5c-4a58-4b04-9ad4-5b7f0cace28e" async></script>
 </body>
 </html>
 `);

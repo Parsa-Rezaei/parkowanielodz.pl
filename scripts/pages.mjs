@@ -239,6 +239,7 @@ ${src('<a href="https://lodz.pl/artykul/zmiany-w-strefie-platnego-parkowania-w-l
 
 <h2>Administrator</h2>
 <p>Administratorem danych jest ${SITE.operator}, Łódź, e-mail: <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
+<p><strong>Czat i asystent głosowy AI.</strong> Na stronie działa czat tekstowy i głosowy AiWebLifting (aiweblifting.com). Odpowiada sztuczna inteligencja, nie człowiek, i może się mylić. Skrypt czatu ładuje się z serwera aiweblifting.com, który otrzymuje techniczne dane połączenia (np. adres IP). Czat może otrzymać adres i tytuł strony, tekst widoczny na stronie (do ok. 5000 znaków) oraz to, co napiszesz lub powiesz w czacie. Formularze i kalkulatory same nie wysyłają wpisanych danych, ale dane wyświetlone na ekranie (np. w wyniku lub podglądzie dokumentu) mogą trafić do czatu – to wyjątek od zapewnień, że dane zostają tylko w przeglądarce. Mikrofon działa tylko po Twojej zgodzie w przeglądarce. Czat zapisuje ustawienia i ostatnie wiadomości w pamięci przeglądarki (localStorage), od 30 minut do ok. 14 dni. Nie podawaj w czacie numeru PESEL, danych o zdrowiu, numerów kont ani haseł. Podstawa: art. 6 ust. 1 lit. f RODO (odpowiadanie na pytania użytkowników).</p>
 
 <h2>Dane w formularzach</h2>
 <p>Imię i nazwisko, adres, numer rejestracyjny, numer raportu z kontroli i inne dane wpisane do generatora są przetwarzane wyłącznie lokalnie w przeglądarce. Plik PDF powstaje na Twoim urządzeniu. Aby formularz nie zniknął podczas płatności, jest przechowywany w pamięci bieżącej karty (sessionStorage) i usuwany po jej zamknięciu.</p>
